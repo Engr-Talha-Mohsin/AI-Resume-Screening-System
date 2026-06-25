@@ -1,48 +1,181 @@
-# AI Resume Screening System
+# 🤖 AI Resume Screening System
 
-## 📋 Project Overview
+An AI-powered resume screening platform that automates candidate evaluation, resume parsing, and job matching using Natural Language Processing (NLP). The system streamlines the recruitment process by helping recruiters identify the most suitable candidates efficiently while providing applicants with a seamless job application experience.
 
-A comprehensive AI-powered Resume Screening System that automates the recruitment process by parsing resumes, matching them with job descriptions, and ranking candidates based on ATS-style scoring.
+---
 
-## ✨ Features
+# 📌 Project Overview
 
-### Core Features
-- **Resume Parsing**: Automatically extract candidate information (name, email, phone, skills, education, experience) from PDF and DOCX files
-- **NLP Processing**: Advanced text preprocessing including tokenization, stopword removal, and lemmatization
-- **ATS Matching**: TF-IDF vectorization with cosine similarity for accurate resume-job matching
-- **Candidate Ranking**: Intelligent ranking system with percentage-based match scores
-- **Analytics Dashboard**: Visual insights with Chart.js-powered analytics
-- **Job Management**: Create and manage job postings with required skills
-- **Authentication**: Secure user registration and login system
+Recruitment teams often spend significant time manually reviewing resumes and matching candidates to job requirements. This project automates that process by leveraging NLP techniques to extract skills, compare resumes with job descriptions, and rank applicants based on their relevance.
 
-### Technical Features
-- CSV-based data storage for easy management
-- Modular Python backend with Flask
-- Responsive Bootstrap 5 frontend
-- Machine learning-powered matching
-- File upload with drag & drop support
-- Session-based authentication
-- Glassmorphism UI design
+The application provides dedicated dashboards for **Students**, **Recruiters**, and **Administrators**, creating a complete recruitment management platform.
 
-## 🚀 Technologies Used
+---
 
-### Backend
-- **Python 3.8+**
-- **Flask**: Web framework
-- **Pandas**: Data manipulation and CSV handling
-- **Scikit-learn**: TF-IDF and cosine similarity
-- **NLTK**: Natural language processing
-- **PyPDF2**: PDF parsing
-- **docx2txt**: DOCX parsing
+# ✨ Key Features
 
-### Frontend
-- **HTML5 & CSS3**
-- **Bootstrap 5**: UI framework
-- **JavaScript**: Client-side functionality
-- **Chart.js**: Analytics visualization
+## 👨‍🎓 Student Portal
 
-### Storage
-- **CSV Files**: Data persistence
-- **File System**: Resume storage
+* Secure registration and login
+* Resume upload (PDF)
+* Browse available jobs
+* Apply for positions
+* Track submitted applications
 
-## 📁 Project Structure
+---
+
+## 👨‍💼 Recruiter Portal
+
+* Create and manage job postings
+* Upload candidate resumes
+* View applicants
+* AI-powered resume ranking
+* Candidate comparison
+* Recruitment analytics
+
+---
+
+## 👨‍💻 Admin Portal
+
+* User management
+* Recruiter approval workflow
+* Job management
+* Resume management
+* Candidate ranking management
+* System analytics
+* Activity monitoring
+
+---
+
+# 🧠 AI & NLP Features
+
+* Resume parsing
+* Keyword extraction
+* Skill matching
+* Candidate ranking
+* Resume-job similarity analysis
+* Automated scoring
+
+---
+
+# 📊 System Workflow
+
+```text
+Resume Upload
+      │
+      ▼
+Resume Parser
+      │
+      ▼
+NLP Processing
+      │
+      ▼
+Skill Extraction
+      │
+      ▼
+Job Matching
+      │
+      ▼
+Candidate Ranking
+      │
+      ▼
+Recruiter Dashboard
+```
+
+---
+
+# 🛠 Technology Stack
+
+## Backend
+
+* Python
+* Flask
+
+## Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+
+## Artificial Intelligence
+
+* Natural Language Processing (NLP)
+
+## Database
+
+* CSV-based storage
+
+## File Processing
+
+* PDF Resume Parsing
+
+---
+
+# 📂 Project Structure
+
+```text
+AI_Resume_Screening_System
+│
+├── app/
+│   ├── routes/
+│   ├── services/
+│   ├── templates/
+│   ├── static/
+│   └── utils/
+│
+├── datasets/
+│
+├── requirements.txt
+├── run.py
+└── README.md
+```
+
+---
+
+# 🚀 Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/Engr-Talha-Mohsin/AI-Resume-Screening-System.git
+```
+
+Navigate into the project
+
+```bash
+cd AI-Resume-Screening-System
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application
+
+```bash
+python run.py
+```
+
+---
+
+# 🎯 Project Highlights
+
+* AI-powered candidate screening
+* Automated resume ranking
+* Role-based authentication
+* Recruitment workflow automation
+* Modern responsive interface
+* NLP-driven resume analysis
+* Recruiter analytics dashboard
+
+---
+
+# 👨‍💻 Author
+
+**Muhammad Talha Mohsin**
+
+Software Engineer | Python Developer | AI & Machine Learning Enthusiast
+
+GitHub: https://github.com/Engr-Talha-Mohsin
