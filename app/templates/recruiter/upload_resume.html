@@ -1,0 +1,102 @@
+<!-- upload_resume.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Upload Candidate Resume{% endblock %}
+
+{% block content %}
+<div class="recruiter-upload-bg">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg rounded-4 p-5">
+                    <div class="text-center mb-4">
+                        <div class="icon-circle bg-success bg-opacity-10 mx-auto mb-3">
+                            <i class="bi bi-cloud-upload text-success display-5"></i>
+                        </div>
+                        <h2 class="fw-bold">Upload Candidate Resume</h2>
+                        <p class="text-muted">Upload PDF or DOCX resumes for parsing and analysis</p>
+                    </div>
+                    
+                    <form method="POST" action="{{ url_for('recruiter.upload_resume') }}" enctype="multipart/form-data">
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="bi bi-file-earmark-arrow-up display-3 text-success mb-3"></i>
+                            <h5>Drag & Drop Resume Here</h5>
+                            <p class="text-muted">or click to browse files</p>
+                            <span class="badge bg-light text-dark me-2">PDF</span>
+                            <span class="badge bg-light text-dark me-2">DOCX</span>
+                            <span class="badge bg-light text-dark">TXT</span>
+                            <p class="small text-muted mt-2">Max file size: 16MB</p>
+                            <input type="file" class="form-control d-none" id="resumeFile" name="resume_file" accept=".pdf,.docx,.doc,.txt" required>
+                        </div>
+                        
+                        <div id="filePreview" class="d-none mt-3 p-3 bg-light rounded-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <i class="bi bi-file-earmark-text text-success me-2"></i>
+                                    <span id="fileName">file.pdf</span>
+                                    <small class="text-muted ms-2" id="fileSize">0 MB</small>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" id="removeFile">
+                                    <i class="bi bi-x"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success btn-lg w-100 mt-4 rounded-pill" id="submitBtn" disabled>
+                            <i class="bi bi-upload me-2"></i>Upload & Parse Resume
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.recruiter-upload-bg {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.upload-zone {
+    border: 3px dashed #10B981;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #F0FDF4;
+}
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: #059669;
+    background: #DCFCE7;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('uploadZone').addEventListener('click', () => document.getElementById('resumeFile').click());
+document.getElementById('resumeFile').addEventListener('change', function() {
+    if (this.files.length > 0) {
+        const file = this.files[0];
+        document.getElementById('filePreview').classList.remove('d-none');
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileSize').textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+        document.getElementById('submitBtn').disabled = false;
+    }
+});
+document.getElementById('removeFile').addEventListener('click', function() {
+    document.getElementById('resumeFile').value = '';
+    document.getElementById('filePreview').classList.add('d-none');
+    document.getElementById('submitBtn').disabled = true;
+});
+</script>
+{% endblock %}

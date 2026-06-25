@@ -1,0 +1,324 @@
+<!-- app/templates/layouts/base.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}AI Resume Screening System{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('main.index') }}">
+          <i class="bi bi-robot me-2"></i>
+          <span>AI Resume Screener</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            {% if session.get('user_id') %}
+
+            <!-- ========== ADMIN NAVIGATION ========== -->
+            {% if session.get('user_role') == 'admin' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('admin.admin_dashboard') }}">
+                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="bi bi-people me-1"></i>Users
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('admin.manage_users') }}"
+                    >Manage Users</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('admin.pending_approvals') }}"
+                    >Pending Approvals</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="bi bi-gear me-1"></i>Manage
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('admin.manage_jobs') }}">Manage Jobs</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('admin.manage_resumes') }}"
+                    >Manage Resumes</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('admin.manage_rankings') }}"
+                    >Manage Rankings</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('admin.analytics') }}">
+                <i class="bi bi-graph-up me-1"></i>Analytics
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('admin.system_logs') }}">
+                <i class="bi bi-journal-text me-1"></i>Logs
+              </a>
+            </li>
+
+            <!-- ========== RECRUITER NAVIGATION ========== -->
+            {% elif session.get('user_role') == 'recruiter' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('recruiter.dashboard') }}">
+                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="bi bi-briefcase me-1"></i>Jobs
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('recruiter.post_job') }}"
+                    >Post New Job</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('recruiter.my_jobs') }}">My Jobs</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="bi bi-file-earmark-text me-1"></i>Resumes
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('recruiter.upload_resume') }}"
+                    >Upload Resume</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('recruiter.view_resumes') }}"
+                    >View Candidates</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('recruiter.all_rankings') }}">
+                <i class="bi bi-trophy me-1"></i>Rankings
+              </a>
+            </li>
+            <!-- In base.html, inside the recruiter navigation section, add: -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('recruiter.view_applications') }}">
+                <i class="bi bi-send-check me-1"></i>Applications
+                <!-- Show pending count badge -->
+                {% set pending_count = namespace(count=0) %}
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('recruiter.analytics') }}">
+                <i class="bi bi-graph-up me-1"></i>Analytics
+              </a>
+            </li>
+
+            <!-- ========== STUDENT NAVIGATION ========== -->
+            {% elif session.get('user_role') == 'student' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('student.student_dashboard') }}">
+                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('student.job_listings') }}">
+                <i class="bi bi-search me-1"></i>Find Jobs
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('student.my_applications') }}">
+                <i class="bi bi-send me-1"></i>My Applications
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('student.upload_resume') }}">
+                <i class="bi bi-upload me-1"></i>Upload Resume
+              </a>
+            </li>
+            {% endif %}
+
+            <!-- ========== USER MENU (All Roles) ========== -->
+            <li class="nav-item dropdown ms-2">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-1"></i>
+                {{ session.get('user_name', 'User') }}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li class="dropdown-header white small px-3 py-2">
+                  {{ session.get('user_email', '') }}
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('auth.logout') }}">
+                    <i class="bi bi-box-arrow-right me-2"></i>Logout
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            {% else %}
+            <!-- ========== GUEST NAVIGATION ========== -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('auth.login') }}">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Login
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-primary ms-2 rounded-pill px-4" href="{{ url_for('auth.signup') }}">
+                <i class="bi bi-person-plus me-1"></i>Get Started
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show shadow-lg" role="alert">
+        <i
+          class="bi bi-{% if category == 'success' %}check-circle-fill{% elif category == 'error' or category == 'danger' %}exclamation-triangle-fill{% elif category == 'warning' %}exclamation-circle-fill{% else %}info-circle-fill{% endif %} me-2"
+        ></i>
+        {{ message }}
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %} {% endwith %}
+
+    <!-- Main Content -->
+    <main>{% block content %}{% endblock %}</main>
+
+   <!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <!-- Brand Column -->
+      <div class="col-lg-4 mb-4">
+        <h5><i class="bi bi-robot me-2"></i>AI Resume Screening System</h5>
+        <p class="footer-description">
+          Intelligent candidate matching and ranking powered by AI and machine learning.
+        </p>
+    
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Quick Links</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="{{ url_for('main.index') }}"><i class="bi bi-chevron-right me-1"></i>Home</a></li>
+          <li><a href="{{ url_for('auth.login') }}"><i class="bi bi-chevron-right me-1"></i>Login</a></li>
+          <li><a href="{{ url_for('auth.signup') }}"><i class="bi bi-chevron-right me-1"></i>Register</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal Column -->
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h6>Legal</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="{{ url_for('main.privacy') }}"><i class="bi bi-chevron-right me-1"></i>Privacy Policy</a></li>
+          <li><a href="{{ url_for('main.terms') }}"><i class="bi bi-chevron-right me-1"></i>Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h6>Contact Us</h6>
+        <ul class="list-unstyled footer-contact">
+          <li>
+            <i class="bi bi-envelope-fill me-2"></i>
+            <span>admin@vternship.com</span>
+          </li>
+          <li>
+            <i class="bi bi-telephone-fill me-2"></i>
+            <span>+92 325 2255518</span>
+          </li>
+          <li>
+            <i class="bi bi-geo-alt-fill me-2"></i>
+            <span>Karachi, Pakistan</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="text-center text-md-start">
+          <p class="text-center">© 2025 AI Resume Screening System. All Rights Reserved.</p>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

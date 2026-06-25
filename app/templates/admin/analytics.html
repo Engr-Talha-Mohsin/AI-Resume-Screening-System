@@ -1,0 +1,351 @@
+<!-- app/templates/admin/analytics.html -->
+{% extends "layouts/base.html" %}
+{% block title %}System Analytics - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+
+            <!-- Header -->
+            <div class="admin-header-card mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2><i class="bi bi-graph-up-arrow me-2"></i>System Analytics</h2>
+                        <p>Real-time system performance and metrics</p>
+                    </div>
+                    <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-light rounded-pill">
+                        <i class="bi bi-arrow-left me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Metrics - REAL DATA -->
+            <div class="row g-3 mb-4">
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-primary bg-opacity-10">
+                                <i class="bi bi-people-fill text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ analytics.total_users }}</h4>
+                                <small class="text-muted">Total Users</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-warning bg-opacity-10">
+                                <i class="bi bi-briefcase-fill text-warning"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ analytics.total_recruiters }}</h4>
+                                <small class="text-muted">Recruiters</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-success bg-opacity-10">
+                                <i class="bi bi-mortarboard-fill text-success"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ analytics.total_students }}</h4>
+                                <small class="text-muted">Students</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-info bg-opacity-10">
+                                <i class="bi bi-file-earmark-text-fill text-info"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ analytics.total_jobs }}</h4>
+                                <small class="text-muted">Jobs</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-danger bg-opacity-10">
+                                <i class="bi bi-trophy-fill text-danger"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ analytics.total_resumes }}</h4>
+                                <small class="text-muted">Resumes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-purple bg-opacity-10">
+                                <i class="bi bi-send-fill text-purple"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ analytics.total_applications }}</h4>
+                                <small class="text-muted">Applications</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-8">
+                    <div class="admin-content-card p-4">
+                        <h5 class="fw-bold mb-4">
+                            <i class="bi bi-bar-chart-fill me-2 text-primary"></i>User Registration Trend (Real Data)
+                        </h5>
+                        <div class="chart-wrapper" style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="registrationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="admin-content-card p-4">
+                        <h5 class="fw-bold mb-4">
+                            <i class="bi bi-pie-chart-fill me-2 text-success"></i>User Distribution
+                        </h5>
+                        <div class="chart-wrapper" style="position: relative; height: 350px; width: 100%;">
+                            <canvas id="userDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="admin-content-card p-4">
+                        <h5 class="fw-bold mb-4">
+                            <i class="bi bi-graph-up me-2 text-warning"></i>Match Score Distribution (Real Data)
+                        </h5>
+                        <div class="chart-wrapper" style="position: relative; height: 300px; width: 100%;">
+                            <canvas id="matchDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="admin-content-card p-4">
+                        <h5 class="fw-bold mb-4">
+                            <i class="bi bi-pie-chart me-2 text-info"></i>Recommendation Distribution
+                        </h5>
+                        <div class="chart-wrapper" style="position: relative; height: 300px; width: 100%;">
+                            <canvas id="recommendationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Activity Summary -->
+            <div class="row g-4 mt-4">
+                <div class="col-12">
+                    <div class="admin-content-card p-4">
+                        <h5 class="fw-bold mb-4">
+                            <i class="bi bi-activity me-2 text-info"></i>System Activity Summary
+                        </h5>
+                        <div class="row g-3">
+                            <div class="col-md-3 col-sm-6">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <h3 class="fw-bold text-primary mb-0">{{ analytics.total_rankings }}</h3>
+                                    <small class="text-muted">Total Rankings</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <h3 class="fw-bold text-success mb-0">{{ analytics.avg_match_score }}%</h3>
+                                    <small class="text-muted">Average Match Score</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <h3 class="fw-bold text-warning mb-0">{{ analytics.active_jobs }}</h3>
+                                    <small class="text-muted">Active Jobs</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <div class="text-center p-3 bg-light rounded-3">
+                                    <h3 class="fw-bold text-info mb-0">{{ analytics.total_applications }}</h3>
+                                    <small class="text-muted">Applications</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// REAL Data from backend
+const chartLabels = {{ analytics.chart_labels|tojson }};
+const studentData = {{ analytics.student_data|tojson }};
+const recruiterData = {{ analytics.recruiter_data|tojson }};
+const totalRecruiters = {{ analytics.total_recruiters }};
+const totalStudents = {{ analytics.total_students }};
+const totalAdmins = {{ analytics.total_admins }};
+const matchLabels = {{ analytics.match_distribution_labels|tojson }};
+const matchData = {{ analytics.match_distribution_data|tojson }};
+const recLabels = {{ analytics.recommendation_labels|tojson }};
+const recData = {{ analytics.recommendation_data|tojson }};
+
+// User Registration Trend Chart
+const regCtx = document.getElementById('registrationChart').getContext('2d');
+new Chart(regCtx, {
+    type: 'line',
+    data: {
+        labels: chartLabels,
+        datasets: [
+            {
+                label: 'Students',
+                data: studentData,
+                borderColor: '#10B981',
+                backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                fill: true,
+                tension: 0.4,
+                borderWidth: 2,
+                pointBackgroundColor: '#10B981',
+                pointRadius: 4,
+                pointHoverRadius: 6,
+            },
+            {
+                label: 'Recruiters',
+                data: recruiterData,
+                borderColor: '#F59E0B',
+                backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                fill: true,
+                tension: 0.4,
+                borderWidth: 2,
+                pointBackgroundColor: '#F59E0B',
+                pointRadius: 4,
+                pointHoverRadius: 6,
+            },
+        ],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: { color: '#64748B', usePointStyle: true, padding: 20, font: { size: 12 }, boxWidth: 8 },
+            },
+            tooltip: { backgroundColor: '#1E293B', padding: 12 },
+        },
+        scales: {
+            y: {
+                grid: { color: '#f1f5f9' },
+                ticks: { color: '#64748B', font: { size: 11 }, stepSize: 1 },
+                beginAtZero: true,
+            },
+            x: {
+                grid: { display: false },
+                ticks: { color: '#64748B', font: { size: 11 } },
+            },
+        },
+    },
+});
+
+// User Distribution Pie Chart
+const distCtx = document.getElementById('userDistributionChart').getContext('2d');
+new Chart(distCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Admin', 'Recruiters', 'Students'],
+        datasets: [{
+            data: [totalAdmins, totalRecruiters, totalStudents],
+            backgroundColor: ['#8B5CF6', '#F59E0B', '#10B981'],
+            borderColor: 'white',
+            borderWidth: 3,
+        }],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { color: '#64748B', padding: 15, usePointStyle: true, font: { size: 12 }, boxWidth: 8 },
+            },
+        },
+    },
+});
+
+// Match Score Distribution
+const matchCtx = document.getElementById('matchDistributionChart').getContext('2d');
+new Chart(matchCtx, {
+    type: 'bar',
+    data: {
+        labels: matchLabels,
+        datasets: [{
+            label: 'Candidates',
+            data: matchData,
+            backgroundColor: ['#EF4444', '#F59E0B', '#3B82F6', '#10B981', '#8B5CF6'],
+            borderRadius: 8,
+            borderSkipped: false,
+            barThickness: 35,
+        }],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: {
+                grid: { color: '#f1f5f9' },
+                ticks: { color: '#64748B', font: { size: 11 }, stepSize: 1 },
+                beginAtZero: true,
+            },
+            x: {
+                grid: { display: false },
+                ticks: { color: '#64748B', font: { size: 11 } },
+            },
+        },
+    },
+});
+
+// Recommendation Distribution
+const recCtx = document.getElementById('recommendationChart').getContext('2d');
+new Chart(recCtx, {
+    type: 'doughnut',
+    data: {
+        labels: recLabels,
+        datasets: [{
+            data: recData,
+            backgroundColor: ['#10B981', '#3B82F6', '#F59E0B', '#EF4444'],
+            borderColor: 'white',
+            borderWidth: 3,
+        }],
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '60%',
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { color: '#64748B', padding: 15, usePointStyle: true, font: { size: 12 }, boxWidth: 8 },
+            },
+        },
+    },
+});
+</script>
+{% endblock %}

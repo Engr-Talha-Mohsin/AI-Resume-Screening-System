@@ -1,0 +1,241 @@
+<!-- app/templates/admin/system_logs.html -->
+{% extends "layouts/base.html" %} {% block title %}System Logs - Admin Panel{% endblock %} {% block
+content %}
+<div class="admin-page-bg">
+  <div class="page-container">
+    <div class="content-wrapper">
+      <!-- Header -->
+      <div class="admin-header-card mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <h2><i class="bi bi-journal-text me-2"></i>System Logs</h2>
+            <p>Monitor all system activities and user actions in real-time</p>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-light rounded-pill">
+              <i class="bi bi-speedometer2 me-2"></i>Dashboard
+            </a>
+            <button class="btn btn-outline-primary rounded-pill" onclick="window.location.reload()">
+              <i class="bi bi-arrow-clockwise me-2"></i>Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6">
+          <div class="admin-stat-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="admin-stat-icon bg-info bg-opacity-10">
+                <i class="bi bi-journal-text text-info"></i>
+              </div>
+              <div>
+                <h4 class="fw-bold mb-0">{{ logs|length }}</h4>
+                <small class="text-muted">Total Logs</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="admin-stat-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="admin-stat-icon bg-success bg-opacity-10">
+                <i class="bi bi-person-check text-success"></i>
+              </div>
+              <div>
+                <h4 class="fw-bold mb-0">
+                  {{ logs|selectattr('action', 'equalto', 'User Registration')|list|length }}
+                </h4>
+                <small class="text-muted">Registrations</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="admin-stat-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="admin-stat-icon bg-warning bg-opacity-10">
+                <i class="bi bi-briefcase text-warning"></i>
+              </div>
+              <div>
+                <h4 class="fw-bold mb-0">
+                  {{ logs|selectattr('action', 'equalto', 'Job Posted')|list|length }}
+                </h4>
+                <small class="text-muted">Jobs Posted</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="admin-stat-card">
+            <div class="d-flex align-items-center gap-3">
+              <div class="admin-stat-icon bg-primary bg-opacity-10">
+                <i class="bi bi-check-circle text-primary"></i>
+              </div>
+              <div>
+                <h4 class="fw-bold mb-0">
+                  {{ logs|selectattr('status', 'equalto', 'approved')|list|length }}
+                </h4>
+                <small class="text-muted">Approved</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="admin-content-card p-3 mb-4">
+        <div class="row g-3">
+          <div class="col-md-5">
+            <input
+              type="text"
+              class="admin-search-bar"
+              id="searchLogs"
+              placeholder="Search logs by details or action..."
+            />
+          </div>
+          <div class="col-md-3">
+            <select class="admin-select w-100" id="actionFilter">
+              <option value="all">All Actions</option>
+              <option value="User Registration">User Registration</option>
+              <option value="Job Posted">Job Posted</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="admin-select w-100" id="statusFilter">
+              <option value="all">All Status</option>
+              <option value="approved">Approved</option>
+              <option value="pending">Pending</option>
+              <option value="rejected">Rejected</option>
+              <option value="active">Active</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button
+              class="admin-btn admin-btn-outline-primary admin-btn-sm rounded-pill w-100"
+              onclick="clearFilters()"
+            >
+              <i class="bi bi-x-circle me-1"></i>Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logs Table -->
+      <div class="admin-content-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0"><i class="bi bi-list-ul me-2 text-info"></i>Activity Logs</h5>
+          <span class="admin-badge admin-badge-info">Showing {{ logs|length }} entries</span>
+        </div>
+
+        {% if logs %}
+        <div class="table-responsive">
+          <table class="admin-table" id="logsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Timestamp</th>
+                <th>Action</th>
+                <th>Details</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for log in logs %}
+              <tr
+                class="log-row"
+                data-action="{{ log.action }}"
+                data-status="{{ log.status }}"
+                data-details="{{ log.details.lower() }}"
+              >
+                <td><span class="text-muted small">{{ loop.index }}</span></td>
+                <td>
+                  <i class="bi bi-calendar-event text-info me-1"></i>
+                  <small>{{ log.timestamp[:10] if log.timestamp else 'N/A' }}</small>
+                </td>
+                <td>
+                  {% if log.action == 'User Registration' %}
+                  <span class="admin-badge admin-badge-success">
+                    <i class="bi bi-person-plus me-1"></i>{{ log.action }}
+                  </span>
+                  {% elif log.action == 'Job Posted' %}
+                  <span class="admin-badge admin-badge-warning">
+                    <i class="bi bi-briefcase me-1"></i>{{ log.action }}
+                  </span>
+                  {% else %}
+                  <span class="admin-badge admin-badge-info">{{ log.action }}</span>
+                  {% endif %}
+                </td>
+                <td><small>{{ log.details }}</small></td>
+                <td>
+                  {% if log.status == 'approved' or log.status == 'active' %}
+                  <span class="admin-badge admin-badge-success">{{ log.status.title() }}</span>
+                  {% elif log.status == 'pending' %}
+                  <span class="admin-badge admin-badge-warning">{{ log.status.title() }}</span>
+                  {% elif log.status == 'rejected' %}
+                  <span class="admin-badge admin-badge-danger">{{ log.status.title() }}</span>
+                  {% else %}
+                  <span class="admin-badge admin-badge-info">{{ log.status.title() }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="admin-empty-state">
+          <i class="bi bi-journal-text"></i>
+          <h4>No Logs Available</h4>
+          <p>System activities will appear here once users start interacting.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchLogs')
+    const actionFilter = document.getElementById('actionFilter')
+    const statusFilter = document.getElementById('statusFilter')
+
+    function filterLogs() {
+      const searchTerm = searchInput ? searchInput.value.toLowerCase() : ''
+      const action = actionFilter ? actionFilter.value : 'all'
+      const status = statusFilter ? statusFilter.value : 'all'
+
+      document.querySelectorAll('.log-row').forEach(function (row) {
+        const details = row.dataset.details || ''
+        const rowAction = row.dataset.action || ''
+        const rowStatus = row.dataset.status || ''
+
+        let show = true
+        if (
+          searchTerm &&
+          !details.includes(searchTerm) &&
+          !rowAction.toLowerCase().includes(searchTerm)
+        )
+          show = false
+        if (action !== 'all' && rowAction !== action) show = false
+        if (status !== 'all' && rowStatus !== status) show = false
+
+        row.style.display = show ? '' : 'none'
+      })
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterLogs)
+    if (actionFilter) actionFilter.addEventListener('change', filterLogs)
+    if (statusFilter) statusFilter.addEventListener('change', filterLogs)
+  })
+
+  function clearFilters() {
+    document.getElementById('searchLogs').value = ''
+    document.getElementById('actionFilter').value = 'all'
+    document.getElementById('statusFilter').value = 'all'
+    document.querySelectorAll('.log-row').forEach((r) => (r.style.display = ''))
+  }
+</script>
+{% endblock %}

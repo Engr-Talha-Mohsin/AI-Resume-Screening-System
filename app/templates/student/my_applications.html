@@ -1,0 +1,326 @@
+<!-- app/templates/student/my_applications.html -->
+{% extends "layouts/base.html" %}
+{% block title %}My Applications - Student Portal{% endblock %}
+
+{% block content %}
+<div class="student-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+            
+            <!-- Header -->
+            <div class="admin-header-card mb-4" style="background: linear-gradient(135deg, #059669 0%, #10B981 100%);">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2><i class="bi bi-send-check me-2"></i>My Applications</h2>
+                        <p>Track your job applications and their current status</p>
+                    </div>
+                    <a href="{{ url_for('student.job_listings') }}" class="btn btn-light rounded-pill">
+                        <i class="bi bi-search me-2"></i>Browse More Jobs
+                    </a>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-3 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-primary bg-opacity-10">
+                                <i class="bi bi-send-fill text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ applications|length }}</h4>
+                                <small class="text-muted">Total Applications</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-warning bg-opacity-10">
+                                <i class="bi bi-clock-fill text-warning"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ applications|selectattr('status', 'equalto', 'pending')|list|length }}</h4>
+                                <small class="text-muted">Pending Review</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-success bg-opacity-10">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ applications|selectattr('status', 'equalto', 'shortlisted')|list|length }}</h4>
+                                <small class="text-muted">Shortlisted</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-info bg-opacity-10">
+                                <i class="bi bi-graph-up text-info"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">
+                                    {% if applications %}
+                                        {{ (applications|sum(attribute='match_percentage') / applications|length)|round(1) }}%
+                                    {% else %}0%{% endif %}
+                                </h4>
+                                <small class="text-muted">Avg Match Score</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications Table -->
+            <div class="admin-content-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-list-ul me-2 text-primary"></i>Application History</h5>
+                    <div class="d-flex gap-1 flex-wrap">
+                        <button class="admin-filter-chip active" data-filter="all">All</button>
+                        <button class="admin-filter-chip" data-filter="pending" style="color:#d97706; border-color:#d97706;">Pending</button>
+                        <button class="admin-filter-chip" data-filter="shortlisted" style="color:#059669; border-color:#059669;">Shortlisted</button>
+                        <button class="admin-filter-chip" data-filter="rejected" style="color:#dc2626; border-color:#dc2626;">Rejected</button>
+                    </div>
+                </div>
+
+                {% if applications %}
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Job Title</th>
+                                <th>Match Score</th>
+                                <th>Status</th>
+                                <th>Applied Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in applications %}
+                            <tr class="application-row" data-status="{{ app.status }}">
+                                <td><span class="text-muted">{{ loop.index }}</span></td>
+                                <td>
+                                    <strong>{{ app.job_title }}</strong>
+                                    <br><small class="text-muted">#{{ app.application_id }}</small>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2" style="min-width: 130px;">
+                                        <div class="progress flex-grow-1" style="height: 6px; background:#e2e8f0;">
+                                            <div class="progress-bar bg-{{ 'success' if app.match_percentage >= 80 else 'primary' if app.match_percentage >= 65 else 'warning' if app.match_percentage >= 50 else 'danger' }}" 
+                                                 style="width: {{ app.match_percentage }}%"></div>
+                                        </div>
+                                        <strong class="small {{ 'text-success' if app.match_percentage >= 80 else 'text-primary' if app.match_percentage >= 65 else 'text-warning' }}">
+                                            {{ app.match_percentage }}%
+                                        </strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if app.status == 'pending' %}
+                                    <span class="admin-badge admin-badge-warning">⏳ Pending Review</span>
+                                    {% elif app.status == 'shortlisted' %}
+                                    <span class="admin-badge admin-badge-success">✅ Shortlisted</span>
+                                    {% elif app.status == 'rejected' %}
+                                    <span class="admin-badge admin-badge-danger">❌ Not Selected</span>
+                                    {% elif app.status == 'interviewed' %}
+                                    <span class="admin-badge admin-badge-info">📅 Interviewed</span>
+                                    {% else %}
+                                    <span class="admin-badge admin-badge-info">{{ app.status.title() }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><small class="text-muted">{{ app.applied_at[:10] if app.applied_at else 'N/A' }}</small></td>
+                                <td>
+                                    <button class="admin-btn admin-btn-sm admin-btn-outline-primary rounded-pill view-detail-btn"
+                                            data-id="{{ app.application_id }}"
+                                            data-job="{{ app.job_title }}"
+                                            data-score="{{ app.match_percentage }}"
+                                            data-status="{{ app.status }}"
+                                            data-date="{{ app.applied_at }}"
+                                            data-reviewed="{{ app.reviewed_at if app.reviewed_at else 'Not yet reviewed' }}">
+                                        <i class="bi bi-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">
+                    <i class="bi bi-inbox"></i>
+                    <h4>No Applications Yet</h4>
+                    <p>Start applying to jobs to see your applications here.</p>
+                    <a href="{{ url_for('student.job_listings') }}" class="btn btn-primary rounded-pill mt-2">
+                        <i class="bi bi-search me-2"></i>Browse Jobs
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SINGLE Detail Modal (reused for all applications) -->
+<div class="modal fade" id="applicationDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="fw-bold"><i class="bi bi-info-circle me-2 text-primary"></i>Application Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-item mb-3">
+                    <label class="text-muted small fw-semibold">Application ID</label>
+                    <p class="fw-bold mb-0" id="modalAppId">-</p>
+                </div>
+                <div class="detail-item mb-3">
+                    <label class="text-muted small fw-semibold">Job Title</label>
+                    <p class="fw-bold mb-0" id="modalJobTitle">-</p>
+                </div>
+                <div class="detail-item mb-3">
+                    <label class="text-muted small fw-semibold">Match Score</label>
+                    <div class="progress mt-1" style="height: 20px; background:#e2e8f0;">
+                        <div class="progress-bar bg-success" id="modalScoreBar" style="width: 0%">0%</div>
+                    </div>
+                </div>
+                <div class="detail-item mb-3">
+                    <label class="text-muted small fw-semibold">Status</label>
+                    <p class="mb-0" id="modalStatus">-</p>
+                </div>
+                <div class="detail-item mb-3">
+                    <label class="text-muted small fw-semibold">Applied Date</label>
+                    <p class="mb-0" id="modalDate">-</p>
+                </div>
+                <div class="detail-item">
+                    <label class="text-muted small fw-semibold">Reviewed Date</label>
+                    <p class="mb-0" id="modalReviewed">-</p>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.student-page-bg {
+    background: linear-gradient(135deg, #F0FDF4 0%, #F8FAFC 100%);
+    min-height: 100vh;
+}
+
+.admin-filter-chip {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1.5px solid #e2e8f0;
+    background: white;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-filter-chip:hover,
+.admin-filter-chip.active {
+    background: #2563EB;
+    color: white !important;
+    border-color: #2563EB;
+}
+
+.application-row {
+    transition: all 0.2s ease;
+}
+
+.application-row.hidden {
+    display: none;
+}
+
+.detail-item label {
+    display: block;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.7rem;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('.admin-filter-chip');
+    
+    filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            const filter = this.dataset.filter;
+            document.querySelectorAll('.application-row').forEach(function(row) {
+                if (filter === 'all' || row.dataset.status === filter) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        });
+    });
+    
+    // View Detail buttons - Use SINGLE modal
+    const modal = new bootstrap.Modal(document.getElementById('applicationDetailModal'));
+    
+    document.querySelectorAll('.view-detail-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            const appId = this.dataset.id;
+            const jobTitle = this.dataset.job;
+            const score = parseFloat(this.dataset.score);
+            const status = this.dataset.status;
+            const date = this.dataset.date;
+            const reviewed = this.dataset.reviewed;
+            
+            // Update modal content
+            document.getElementById('modalAppId').textContent = '#' + appId;
+            document.getElementById('modalJobTitle').textContent = jobTitle;
+            
+            const scoreBar = document.getElementById('modalScoreBar');
+            scoreBar.style.width = score + '%';
+            scoreBar.textContent = score + '%';
+            
+            // Set score bar color
+            scoreBar.className = 'progress-bar';
+            if (score >= 80) scoreBar.classList.add('bg-success');
+            else if (score >= 65) scoreBar.classList.add('bg-primary');
+            else if (score >= 50) scoreBar.classList.add('bg-warning');
+            else scoreBar.classList.add('bg-danger');
+            
+            // Status badge
+            let statusHtml = '';
+            if (status === 'pending') statusHtml = '<span class="admin-badge admin-badge-warning">⏳ Pending Review</span>';
+            else if (status === 'shortlisted') statusHtml = '<span class="admin-badge admin-badge-success">✅ Shortlisted</span>';
+            else if (status === 'rejected') statusHtml = '<span class="admin-badge admin-badge-danger">❌ Not Selected</span>';
+            else if (status === 'interviewed') statusHtml = '<span class="admin-badge admin-badge-info">📅 Interviewed</span>';
+            else statusHtml = '<span class="admin-badge admin-badge-info">' + status + '</span>';
+            
+            document.getElementById('modalStatus').innerHTML = statusHtml;
+            document.getElementById('modalDate').textContent = date || 'N/A';
+            document.getElementById('modalReviewed').textContent = reviewed || 'Not yet reviewed';
+            
+            // Show modal
+            modal.show();
+        });
+    });
+});
+</script>
+{% endblock %}

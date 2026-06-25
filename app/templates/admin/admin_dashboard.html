@@ -1,0 +1,198 @@
+<!-- app/templates/admin/admin_dashboard.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+            
+            <!-- Header -->
+            <div class="admin-header-card mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2><i class="bi bi-shield-check me-2"></i>Admin Control Panel</h2>
+                        <p>Welcome back, {{ session.get('user_name', 'Administrator') }} | System Administrator</p>
+                    </div>
+                    <span class="badge bg-white bg-opacity-25 text-white px-3 py-2 rounded-pill">
+                        <i class="bi bi-shield-shaded me-1"></i> Admin Access
+                    </span>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-primary bg-opacity-10">
+                                <i class="bi bi-people-fill text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ stats.total_users if stats.total_users else 3 }}</h4>
+                                <small class="text-muted">Users</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-success bg-opacity-10">
+                                <i class="bi bi-person-check-fill text-success"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ stats.total_recruiters if stats.total_recruiters else 1 }}</h4>
+                                <small class="text-muted">Recruiters</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-info bg-opacity-10">
+                                <i class="bi bi-mortarboard-fill text-info"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ stats.total_students if stats.total_students else 1 }}</h4>
+                                <small class="text-muted">Students</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-warning bg-opacity-10">
+                                <i class="bi bi-hourglass-split text-warning"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ stats.pending_approvals if stats.pending_approvals else 0 }}</h4>
+                                <small class="text-muted">Pending</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-danger bg-opacity-10">
+                                <i class="bi bi-briefcase-fill text-danger"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ stats.total_jobs if stats.total_jobs else 0 }}</h4>
+                                <small class="text-muted">Jobs</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-purple bg-opacity-10">
+                                <i class="bi bi-file-earmark-text-fill text-purple"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ stats.total_resumes if stats.total_resumes else 0 }}</h4>
+                                <small class="text-muted">Resumes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <a href="{{ url_for('admin.pending_approvals') }}" class="admin-action-card">
+                        <div class="action-icon bg-warning bg-opacity-10">
+                            <i class="bi bi-person-check text-warning"></i>
+                        </div>
+                        <h5 class="fw-bold">Pending Approvals</h5>
+                        <p class="text-muted small mb-0">Review recruiter registrations</p>
+                        {% if stats.pending_approvals > 0 %}
+                        <span class="badge bg-warning text-dark mt-2">{{ stats.pending_approvals }} pending</span>
+                        {% endif %}
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="{{ url_for('admin.manage_users') }}" class="admin-action-card">
+                        <div class="action-icon bg-primary bg-opacity-10">
+                            <i class="bi bi-people text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">Manage Users</h5>
+                        <p class="text-muted small mb-0">View and manage all users</p>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="{{ url_for('admin.manage_jobs') }}" class="admin-action-card">
+                        <div class="action-icon bg-success bg-opacity-10">
+                            <i class="bi bi-briefcase text-success"></i>
+                        </div>
+                        <h5 class="fw-bold">Manage Jobs</h5>
+                        <p class="text-muted small mb-0">Monitor all job postings</p>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="{{ url_for('admin.system_logs') }}" class="admin-action-card">
+                        <div class="action-icon bg-info bg-opacity-10">
+                            <i class="bi bi-journal-text text-info"></i>
+                        </div>
+                        <h5 class="fw-bold">System Logs</h5>
+                        <p class="text-muted small mb-0">Track system activities</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Users -->
+            <div class="admin-content-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2 text-primary"></i>Recent Registrations</h5>
+                    <a href="{{ url_for('admin.manage_users') }}" class="admin-btn admin-btn-outline-primary admin-btn-sm rounded-pill">View All</a>
+                </div>
+                {% if recent_users %}
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in recent_users %}
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar-circle bg-{{ 'warning' if user.role == 'recruiter' else 'success' if user.role == 'student' else 'primary' }}">
+                                            {{ user.full_name[:1].upper() }}
+                                        </div>
+                                        <strong>{{ user.full_name }}</strong>
+                                    </div>
+                                </td>
+                                <td>{{ user.email }}</td>
+                                <td><span class="admin-badge admin-badge-{{ 'warning' if user.role == 'recruiter' else 'info' if user.role == 'student' else 'purple' }}">{{ user.role.title() }}</span></td>
+                                <td><span class="admin-badge admin-badge-{{ 'success' if user.status == 'approved' else 'warning' }}">{{ user.status.title() }}</span></td>
+                                <td>{{ user.created_at[:10] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">
+                    <i class="bi bi-people"></i>
+                    <h4>No Users Yet</h4>
+                    <p>Users will appear here after registration.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

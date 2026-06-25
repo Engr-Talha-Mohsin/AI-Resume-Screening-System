@@ -1,0 +1,95 @@
+/* app/static/css/auth.css */
+/* Authentication Styles */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 40px;
+    background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-container::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 450px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.auth-header i {
+    display: inline-block;
+    padding: 1rem;
+    background: var(--gradient);
+    border-radius: 16px;
+    color: var(--white) !important;
+}
+
+.auth-header h2 {
+    font-weight: 700;
+    margin-top: 1rem;
+}
+
+.input-group-text {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-right: none;
+}
+
+.form-control {
+    border: 1px solid var(--border);
+    border-left: none;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: var(--primary);
+}
+
+.form-control:focus + .input-group-text {
+    border-color: var(--primary);
+}
+
+.input-group:focus-within {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    border-radius: 10px;
+}
+
+.auth-card .btn-primary {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 0.875rem;
+}
+
+.auth-card a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-card a:hover {
+    text-decoration: underline;
+}

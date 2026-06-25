@@ -1,0 +1,310 @@
+<!-- app/templates/recruiter/view_applications.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Job Applications - Recruiter{% endblock %}
+
+{% block content %}
+<div class="recruiter-applications-bg">
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div>
+                <h2 class="fw-bold">
+                    <i class="bi bi-send-check me-2 text-primary"></i>Job Applications
+                </h2>
+                <p class="text-muted mb-0">Review and manage candidate applications for your jobs</p>
+            </div>
+            <a href="{{ url_for('recruiter.my_jobs') }}" class="btn btn-outline-primary rounded-pill">
+                <i class="bi bi-arrow-left me-2"></i>Back to My Jobs
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="row g-4 mb-4">
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-3">
+                            <i class="bi bi-send-fill text-primary fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Total Applications</p>
+                            <h3 class="fw-bold mb-0">{{ applications|length }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-warning bg-opacity-10 p-3 rounded-3">
+                            <i class="bi bi-clock-fill text-warning fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Pending Review</p>
+                            <h3 class="fw-bold mb-0">
+                                {{ applications|selectattr('status', 'equalto', 'pending')|list|length }}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success bg-opacity-10 p-3 rounded-3">
+                            <i class="bi bi-check-circle-fill text-success fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Shortlisted</p>
+                            <h3 class="fw-bold mb-0">
+                                {{ applications|selectattr('status', 'equalto', 'shortlisted')|list|length }}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-info bg-opacity-10 p-3 rounded-3">
+                            <i class="bi bi-graph-up text-info fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Avg Match Score</p>
+                            <h3 class="fw-bold mb-0">
+                                {% if applications %}
+                                    {{ (applications|sum(attribute='match_percentage') / applications|length)|round(1) }}%
+                                {% else %}
+                                    0%
+                                {% endif %}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" id="searchApplications" 
+                           placeholder="Search by student name or job title...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending Review</option>
+                        <option value="shortlisted">Shortlisted</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="interviewed">Interviewed</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="sortBy">
+                        <option value="match">Sort by Match Score</option>
+                        <option value="newest">Sort by Newest</option>
+                        <option value="oldest">Sort by Oldest</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-info w-100 rounded-pill" onclick="clearFilters()">
+                        <i class="bi bi-x-circle me-1"></i>Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applications List -->
+        {% if applications %}
+        <div class="row g-4" id="applicationsGrid">
+            {% for app in applications %}
+            <div class="col-lg-6 application-card-wrapper" 
+                 data-student="{{ app.student_name.lower() }}"
+                 data-job="{{ app.job_title.lower() }}"
+                 data-status="{{ app.status }}"
+                 data-match="{{ app.match_percentage }}">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                    <!-- Status Badge -->
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="applicant-avatar bg-primary bg-opacity-10 rounded-3 p-2">
+                                <i class="bi bi-person-fill text-primary fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0">{{ app.student_name }}</h5>
+                                <small class="text-muted">Applied for: {{ app.job_title }}</small>
+                            </div>
+                        </div>
+                        {% if app.status == 'pending' %}
+                        <span class="badge bg-warning text-dark px-3 py-2">
+                            <i class="bi bi-clock me-1"></i>Pending Review
+                        </span>
+                        {% elif app.status == 'shortlisted' %}
+                        <span class="badge bg-success px-3 py-2">
+                            <i class="bi bi-check-circle me-1"></i>Shortlisted
+                        </span>
+                        {% elif app.status == 'rejected' %}
+                        <span class="badge bg-danger px-3 py-2">
+                            <i class="bi bi-x-circle me-1"></i>Rejected
+                        </span>
+                        {% elif app.status == 'interviewed' %}
+                        <span class="badge bg-info px-3 py-2">
+                            <i class="bi bi-calendar-check me-1"></i>Interviewed
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Match Score -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <small class="text-muted">AI Match Score</small>
+                            <strong class="text-{{ 'success' if app.match_percentage >= 80 else 'primary' if app.match_percentage >= 65 else 'warning' }}">
+                                {{ app.match_percentage }}%
+                            </strong>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-{{ 'success' if app.match_percentage >= 80 else 'primary' if app.match_percentage >= 65 else 'warning' if app.match_percentage >= 50 else 'danger' }}" 
+                                 style="width: {{ app.match_percentage }}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Application Info -->
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>
+                            Applied: {{ app.applied_at[:10] if app.applied_at else 'N/A' }}
+                        </small>
+                        {% if app.reviewed_at %}
+                        <small class="text-muted ms-3">
+                            <i class="bi bi-check-circle me-1"></i>
+                            Reviewed: {{ app.reviewed_at[:10] }}
+                        </small>
+                        {% endif %}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2 mt-auto">
+                        {% if app.status == 'pending' %}
+                        <a href="{{ url_for('recruiter.shortlist_application', application_id=app.application_id) }}" 
+                           class="btn btn-success btn-sm rounded-pill flex-grow-1"
+                           onclick="return confirm('Shortlist {{ app.student_name }} for {{ app.job_title }}?')">
+                            <i class="bi bi-check-circle me-1"></i>Shortlist
+                        </a>
+                        <a href="{{ url_for('recruiter.reject_application', application_id=app.application_id) }}" 
+                           class="btn btn-outline-danger btn-sm rounded-pill flex-grow-1"
+                           onclick="return confirm('Reject {{ app.student_name }}\'s application?')">
+                            <i class="bi bi-x-circle me-1"></i>Reject
+                        </a>
+                        {% elif app.status == 'shortlisted' %}
+                        <a href="{{ url_for('recruiter.mark_interviewed', application_id=app.application_id) }}" 
+                           class="btn btn-info btn-sm rounded-pill flex-grow-1">
+                            <i class="bi bi-calendar-check me-1"></i>Mark as Interviewed
+                        </a>
+                        <a href="{{ url_for('recruiter.reject_application', application_id=app.application_id) }}" 
+                           class="btn btn-outline-danger btn-sm rounded-pill"
+                           onclick="return confirm('Remove {{ app.student_name }} from shortlist?')">
+                            <i class="bi bi-x-circle me-1"></i>Reject
+                        </a>
+                        {% elif app.status == 'interviewed' %}
+                        <a href="{{ url_for('recruiter.shortlist_application', application_id=app.application_id) }}" 
+                           class="btn btn-success btn-sm rounded-pill flex-grow-1">
+                            <i class="bi bi-check-circle me-1"></i>Re-Shortlist
+                        </a>
+                        <a href="{{ url_for('recruiter.reject_application', application_id=app.application_id) }}" 
+                           class="btn btn-outline-danger btn-sm rounded-pill"
+                           onclick="return confirm('Reject {{ app.student_name }}?')">
+                            <i class="bi bi-x-circle me-1"></i>Reject
+                        </a>
+                        {% elif app.status == 'rejected' %}
+                        <a href="{{ url_for('recruiter.shortlist_application', application_id=app.application_id) }}" 
+                           class="btn btn-success btn-sm rounded-pill flex-grow-1"
+                           onclick="return confirm('Reconsider {{ app.student_name }}?')">
+                            <i class="bi bi-arrow-repeat me-1"></i>Reconsider
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <h4 class="mt-3">No Applications Yet</h4>
+            <p class="text-muted">When students apply to your jobs, they will appear here.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.recruiter-applications-bg {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.application-card-wrapper {
+    transition: all 0.3s ease;
+}
+
+.application-card-wrapper:hover {
+    transform: translateY(-3px);
+}
+
+.application-card-wrapper.hidden {
+    display: none;
+}
+
+.applicant-avatar {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchApplications');
+    const statusFilter = document.getElementById('statusFilter');
+    
+    function filterApplications() {
+        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+        const status = statusFilter ? statusFilter.value : 'all';
+        
+        document.querySelectorAll('.application-card-wrapper').forEach(function(card) {
+            const student = card.dataset.student || '';
+            const job = card.dataset.job || '';
+            const cardStatus = card.dataset.status || '';
+            
+            let show = true;
+            
+            if (searchTerm && !student.includes(searchTerm) && !job.includes(searchTerm)) {
+                show = false;
+            }
+            
+            if (status !== 'all' && cardStatus !== status) {
+                show = false;
+            }
+            
+            card.classList.toggle('hidden', !show);
+        });
+    }
+    
+    if (searchInput) searchInput.addEventListener('input', filterApplications);
+    if (statusFilter) statusFilter.addEventListener('change', filterApplications);
+});
+
+function clearFilters() {
+    document.getElementById('searchApplications').value = '';
+    document.getElementById('statusFilter').value = 'all';
+    document.querySelectorAll('.application-card-wrapper').forEach(c => c.classList.remove('hidden'));
+}
+</script>
+{% endblock %}

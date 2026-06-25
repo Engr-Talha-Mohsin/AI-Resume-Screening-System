@@ -1,0 +1,116 @@
+<!-- app/templates/admin/manage_resumes.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Manage Resumes - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+
+            <!-- Header -->
+            <div class="admin-header-card mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2><i class="bi bi-file-earmark-text me-2"></i>Manage All Resumes</h2>
+                        <p>View all uploaded candidate resumes in the system</p>
+                    </div>
+                    <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-light rounded-pill">
+                        <i class="bi bi-arrow-left me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-primary bg-opacity-10">
+                                <i class="bi bi-file-earmark-text-fill text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ resumes|length }}</h4>
+                                <small class="text-muted">Total Resumes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumes Table -->
+            <div class="admin-content-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-list-ul me-2 text-success"></i>All Resumes</h5>
+                    <input type="text" class="admin-search-bar" id="searchResumes" placeholder="Search by name or email..." style="max-width: 300px;">
+                </div>
+
+                {% if resumes %}
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Candidate</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Skills</th>
+                                <th>Education</th>
+                                <th>Uploaded</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for resume in resumes %}
+                            <tr class="resume-row" data-name="{{ resume.candidate_name.lower() }}" data-email="{{ resume.email.lower() }}">
+                                <td><span class="text-muted">#{{ resume.resume_id }}</span></td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar-circle bg-primary">
+                                            {{ resume.candidate_name[:1].upper() if resume.candidate_name else '?' }}
+                                        </div>
+                                        <strong>{{ resume.candidate_name if resume.candidate_name else 'Unknown' }}</strong>
+                                    </div>
+                                </td>
+                                <td>{{ resume.email if resume.email else 'N/A' }}</td>
+                                <td>{{ resume.phone if resume.phone else 'N/A' }}</td>
+                                <td>
+                                    {% if resume.skills %}
+                                        {% for skill in resume.skills.split(',')[:3] %}
+                                        <span class="admin-badge admin-badge-info me-1">{{ skill.strip() }}</span>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td><small>{{ resume.education[:40] if resume.education else 'N/A' }}...</small></td>
+                                <td><small class="text-muted">{{ resume.uploaded_at[:10] if resume.uploaded_at else 'N/A' }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <h4>No Resumes Found</h4>
+                    <p>Resumes will appear here once uploaded.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('searchResumes').addEventListener('input', function() {
+    const s = this.value.toLowerCase();
+    document.querySelectorAll('.resume-row').forEach(r => {
+        const name = r.dataset.name || '';
+        const email = r.dataset.email || '';
+        r.style.display = (name.includes(s) || email.includes(s)) ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}

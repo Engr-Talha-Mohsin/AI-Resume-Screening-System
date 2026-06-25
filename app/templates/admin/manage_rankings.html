@@ -1,0 +1,209 @@
+<!-- app/templates/admin/manage_rankings.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Manage Rankings - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+
+            <!-- Header -->
+            <div class="admin-header-card mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2><i class="bi bi-trophy-fill me-2"></i>Manage Rankings</h2>
+                        <p>View all candidate rankings across the system</p>
+                    </div>
+                    <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-light rounded-pill">
+                        <i class="bi bi-arrow-left me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-warning bg-opacity-10">
+                                <i class="bi bi-trophy-fill text-warning"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ rankings|length if rankings else 0 }}</h4>
+                                <small class="text-muted">Total Rankings</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-success bg-opacity-10">
+                                <i class="bi bi-star-fill text-success"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">
+                                    {{ rankings|selectattr('recommendation', 'equalto', 'Excellent Match')|list|length if rankings else 0 }}
+                                </h4>
+                                <small class="text-muted">Excellent Matches</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-info bg-opacity-10">
+                                <i class="bi bi-graph-up text-info"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">
+                                    {% if rankings %}
+                                        {{ (rankings|sum(attribute='match_percentage') / rankings|length)|round(1) }}%
+                                    {% else %}0%{% endif %}
+                                </h4>
+                                <small class="text-muted">Avg Match Score</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-primary bg-opacity-10">
+                                <i class="bi bi-arrow-up-circle text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">
+                                    {% if rankings %}
+                                        {{ rankings|map(attribute='match_percentage')|max }}%
+                                    {% else %}0%{% endif %}
+                                </h4>
+                                <small class="text-muted">Highest Score</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rankings Table -->
+            <div class="admin-content-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-list-ul me-2 text-warning"></i>All Rankings</h5>
+                    <div class="d-flex gap-2">
+                        <input type="text" class="admin-search-bar" id="searchRankings" placeholder="Search candidate or job..." style="width: 220px;">
+                        <select class="admin-select" id="recommendationFilter" style="width: 180px;">
+                            <option value="all">All Recommendations</option>
+                            <option value="Excellent Match">Excellent Match</option>
+                            <option value="Good Match">Good Match</option>
+                            <option value="Average Match">Average Match</option>
+                            <option value="Low Match">Low Match</option>
+                        </select>
+                    </div>
+                </div>
+
+                {% if rankings %}
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Candidate</th>
+                                <th>Email</th>
+                                <th>Job Title</th>
+                                <th>Match Score</th>
+                                <th>Recommendation</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rank in rankings %}
+                            <tr class="ranking-row" 
+                                data-candidate="{{ rank.candidate_name.lower() }}"
+                                data-job="{{ rank.job_title.lower() }}"
+                                data-recommendation="{{ rank.recommendation }}">
+                                <td>
+                                    {% if loop.index == 1 %}
+                                    <span class="admin-badge admin-badge-warning">🥇 #1</span>
+                                    {% elif loop.index == 2 %}
+                                    <span class="admin-badge admin-badge-info">🥈 #2</span>
+                                    {% elif loop.index == 3 %}
+                                    <span class="admin-badge admin-badge-danger">🥉 #3</span>
+                                    {% else %}
+                                    <span class="text-muted">#{{ loop.index }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar-circle bg-primary">
+                                            {{ rank.candidate_name[:1].upper() if rank.candidate_name else '?' }}
+                                        </div>
+                                        <strong>{{ rank.candidate_name }}</strong>
+                                    </div>
+                                </td>
+                                <td><small>{{ rank.candidate_email if rank.candidate_email else 'N/A' }}</small></td>
+                                <td><span class="admin-badge admin-badge-info">{{ rank.job_title }}</span></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2" style="min-width: 140px;">
+                                        <div class="progress flex-grow-1" style="height: 8px; background:#e2e8f0;">
+                                            <div class="progress-bar bg-{{ 'success' if rank.match_percentage >= 80 else 'primary' if rank.match_percentage >= 65 else 'warning' if rank.match_percentage >= 50 else 'danger' }}" 
+                                                 style="width: {{ rank.match_percentage }}%"></div>
+                                        </div>
+                                        <strong class="text-{{ 'success' if rank.match_percentage >= 80 else 'primary' if rank.match_percentage >= 65 else 'warning' }} small">
+                                            {{ rank.match_percentage }}%
+                                        </strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="admin-badge admin-badge-{{ 'success' if rank.recommendation == 'Excellent Match' else 'info' if rank.recommendation == 'Good Match' else 'warning' if rank.recommendation == 'Average Match' else 'danger' }}">
+                                        {{ rank.recommendation }}
+                                    </span>
+                                </td>
+                                <td><small class="text-muted">{{ rank.ranked_at[:10] if rank.ranked_at else 'N/A' }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">
+                    <i class="bi bi-trophy"></i>
+                    <h4>No Rankings Available</h4>
+                    <p>Rankings will appear here once recruiters start matching candidates.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchRankings');
+    const recommendationFilter = document.getElementById('recommendationFilter');
+    
+    function filterRankings() {
+        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+        const recommendation = recommendationFilter ? recommendationFilter.value : 'all';
+        
+        document.querySelectorAll('.ranking-row').forEach(function(row) {
+            const candidate = row.dataset.candidate || '';
+            const job = row.dataset.job || '';
+            const rec = row.dataset.recommendation || '';
+            
+            let show = true;
+            if (searchTerm && !candidate.includes(searchTerm) && !job.includes(searchTerm)) show = false;
+            if (recommendation !== 'all' && rec !== recommendation) show = false;
+            
+            row.style.display = show ? '' : 'none';
+        });
+    }
+    
+    if (searchInput) searchInput.addEventListener('input', filterRankings);
+    if (recommendationFilter) recommendationFilter.addEventListener('change', filterRankings);
+});
+</script>
+{% endblock %}

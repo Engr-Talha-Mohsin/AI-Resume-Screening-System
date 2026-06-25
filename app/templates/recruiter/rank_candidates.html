@@ -1,0 +1,84 @@
+<!-- rank_candidates.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Rank Candidates{% endblock %}
+
+{% block content %}
+<div class="recruiter-rank-bg">
+    <div class="container-fluid py-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold"><i class="bi bi-trophy me-2 text-warning"></i>Candidate Rankings</h2>
+                    <p class="text-muted mb-0">Ranked by AI match score</p>
+                </div>
+                <a href="{{ url_for('recruiter.my_jobs') }}" class="btn btn-outline-primary rounded-pill">
+                    <i class="bi bi-arrow-left me-2"></i>Back to Jobs
+                </a>
+            </div>
+
+            {% if rankings %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Candidate</th>
+                            <th>Match Score</th>
+                            <th>Recommendation</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rank in rankings %}
+                        <tr>
+                            <td>
+                                {% if loop.index == 1 %}
+                                <span class="badge bg-warning">🥇 1st</span>
+                                {% elif loop.index == 2 %}
+                                <span class="badge bg-secondary">🥈 2nd</span>
+                                {% elif loop.index == 3 %}
+                                <span class="badge bg-danger">🥉 3rd</span>
+                                {% else %}
+                                {{ loop.index }}
+                                {% endif %}
+                            </td>
+                            <td><strong>{{ rank.candidate_name }}</strong></td>
+                            <td>
+                                <div class="d-flex align-items-center" style="min-width: 150px;">
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="progress-bar bg-{{ 'success' if rank.match_percentage >= 80 else 'primary' if rank.match_percentage >= 65 else 'warning' }}" 
+                                             style="width: {{ rank.match_percentage }}%"></div>
+                                    </div>
+                                    <strong>{{ rank.match_percentage }}%</strong>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if rank.recommendation == 'Excellent Match' else 'primary' if rank.recommendation == 'Good Match' else 'warning' }}">
+                                    {{ rank.recommendation }}
+                                </span>
+                            </td>
+                            <td>{{ rank.ranked_at[:10] if rank.ranked_at else 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-trophy display-1 text-muted"></i>
+                <h3>No Rankings Yet</h3>
+                <p class="text-muted">Upload resumes and rank them against your jobs</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.recruiter-rank-bg {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+</style>
+{% endblock %}

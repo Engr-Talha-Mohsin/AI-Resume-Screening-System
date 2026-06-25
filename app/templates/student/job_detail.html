@@ -1,0 +1,58 @@
+{% extends "layouts/base.html" %}
+{% block title %}Job Details{% endblock %}
+
+{% block content %}
+<div class="student-bg">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <a href="{{ url_for('student.job_listings') }}" class="btn btn-outline-primary btn-sm rounded-pill mb-3 w-auto d-inline-flex align-items-center">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Jobs
+                    </a>
+                    <h2 class="fw-bold">{{ job.job_title }}</h2>
+                    <p class="text-muted">{{ job.company_name or 'Company' }} - {{ job.location or 'Location' }}</p>
+                    <span class="badge bg-success">{{ job.job_type or 'Full-time' }}</span>
+                    <hr>
+                    <h5>Required Skills</h5>
+                    <div class="mb-3">
+                        {% for skill in job.required_skills.split(',') %}
+                        <span class="badge bg-light text-dark me-2 mb-2 p-2">{{ skill.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                    <h5>Job Description</h5>
+                    <p>{{ job.job_description }}</p>
+                    {% if job.salary_range %}
+                    <h5>Salary</h5>
+                    <p>{{ job.salary_range }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold mb-3">Apply Now</h5>
+                    {% if has_resume %}
+                    <form action="{{ url_for('student.apply_job', job_id=job.job_id, resume_id=resumes[0].resume_id) }}" method="GET">
+                        <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill">
+                            <i class="bi bi-send me-2"></i>Apply with Resume
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="{{ url_for('student.upload_resume') }}" class="btn btn-warning btn-lg w-100 rounded-pill">
+                        <i class="bi bi-upload me-2"></i>Upload Resume First
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.student-bg {
+    background: linear-gradient(135deg, #F0FDF4 0%, #F8FAFC 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+</style>
+{% endblock %}

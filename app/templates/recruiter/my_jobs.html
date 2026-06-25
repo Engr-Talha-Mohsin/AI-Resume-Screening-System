@@ -1,0 +1,212 @@
+<!-- my_jobs.html -->
+{% extends "layouts/base.html" %}
+{% block title %}My Jobs - Recruiter{% endblock %}
+
+{% block content %}
+<div class="recruiter-jobs-bg">
+    <div class="container-fluid py-4">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div>
+                <h2 class="fw-bold"><i class="bi bi-briefcase-fill me-2 text-primary"></i>My Job Postings</h2>
+                <p class="text-muted mb-0">Manage your active job listings and find candidates</p>
+            </div>
+            <a href="{{ url_for('recruiter.post_job') }}" class="btn btn-primary btn-lg rounded-pill">
+                <i class="bi bi-plus-circle me-2"></i>Post New Job
+            </a>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <input type="text" class="form-control" id="searchJobs" placeholder="Search by job title or skills...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="draft">Draft</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="sortBy">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="title">Title A-Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        {% if jobs %}
+        <!-- Jobs Grid -->
+        <div class="row g-4" id="jobsGrid">
+            {% for job in jobs %}
+            <div class="col-lg-6 job-card-wrapper" 
+                 data-title="{{ job.job_title.lower() }}"
+                 data-skills="{{ job.required_skills.lower() if job.required_skills else '' }}"
+                 data-status="{{ job.status if job.status else 'active' }}"
+                 data-date="{{ job.created_at }}">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100 job-card">
+                    <!-- Status Badge -->
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-{{ 'success' if job.status == 'active' else 'warning' if job.status == 'draft' else 'secondary' }} fs-6 px-3 py-2">
+                            <i class="bi bi-{{ 'check-circle' if job.status == 'active' else 'pencil' if job.status == 'draft' else 'x-circle' }} me-1"></i>
+                            {{ job.status.title() if job.status else 'Active' }}
+                        </span>
+                        <div class="dropdown">
+                            <button class="btn btn-light btn-sm rounded-circle" data-bs-toggle="dropdown">
+                                <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                <li><a class="dropdown-item" href="{{ url_for('recruiter.rank_candidates', job_id=job.job_id) }}">
+                                    <i class="bi bi-trophy-fill text-warning me-2"></i>Rank Candidates</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="{{ url_for('recruiter.delete_job', job_id=job.job_id) }}" 
+                                       onclick="return confirm('Delete this job permanently?')">
+                                    <i class="bi bi-trash-fill me-2"></i>Delete Job</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Job Title -->
+                    <h5 class="fw-bold mb-2">{{ job.job_title }}</h5>
+                    
+                    <!-- Company & Location -->
+                    <div class="mb-3">
+                        {% if job.company_name %}
+                        <span class="text-muted small"><i class="bi bi-building me-1"></i>{{ job.company_name }}</span>
+                        {% endif %}
+                        {% if job.location %}
+                        <span class="text-muted small ms-3"><i class="bi bi-geo-alt me-1"></i>{{ job.location }}</span>
+                        {% endif %}
+                        {% if job.job_type %}
+                        <span class="text-muted small ms-3"><i class="bi bi-clock me-1"></i>{{ job.job_type }}</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="mb-3">
+                        <h6 class="fw-semibold small text-muted">REQUIRED SKILLS</h6>
+                        <div>
+                            {% if job.required_skills %}
+                                {% for skill in job.required_skills.split(',')[:6] %}
+                                <span class="badge bg-primary bg-opacity-10 text-primary me-1 mb-1 px-2 py-1">{{ skill.strip() }}</span>
+                                {% endfor %}
+                                {% if job.required_skills.split(',')|length > 6 %}
+                                <span class="badge bg-secondary">+{{ job.required_skills.split(',')|length - 6 }} more</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-muted small">No skills specified</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Description Preview -->
+                    <p class="text-muted small mb-3">
+                        {{ job.job_description[:150] }}{% if job.job_description|length > 150 %}...{% endif %}
+                    </p>
+
+                    <!-- Salary -->
+                    {% if job.salary_range %}
+                    <div class="mb-3">
+                        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                            <i class="bi bi-cash me-1"></i>{{ job.salary_range }}
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Footer -->
+                    <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Posted: {{ job.created_at[:10] if job.created_at else 'N/A' }}
+                        </small>
+                        <a href="{{ url_for('recruiter.rank_candidates', job_id=job.job_id) }}" 
+                           class="btn btn-primary btn-sm rounded-pill px-4">
+                            <i class="bi bi-trophy me-1"></i>Rank Candidates
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Empty State -->
+        {% else %}
+        <div class="text-center py-5">
+            <div class="empty-state-icon mb-4">
+                <i class="bi bi-briefcase display-1 text-muted"></i>
+            </div>
+            <h3 class="fw-bold">No Jobs Posted Yet</h3>
+            <p class="text-muted mb-4">Start posting jobs to find the best candidates for your organization</p>
+            <a href="{{ url_for('recruiter.post_job') }}" class="btn btn-primary btn-lg rounded-pill px-5">
+                <i class="bi bi-plus-circle me-2"></i>Create Your First Job
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.recruiter-jobs-bg {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 50%, #F0F9FF 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.job-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+}
+
+.job-card-wrapper.hidden {
+    display: none;
+}
+
+.empty-state-icon {
+    opacity: 0.3;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchJobs');
+    const statusFilter = document.getElementById('statusFilter');
+    
+    function filterJobs() {
+        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+        const status = statusFilter ? statusFilter.value : 'all';
+        
+        document.querySelectorAll('.job-card-wrapper').forEach(function(card) {
+            const title = card.dataset.title || '';
+            const skills = card.dataset.skills || '';
+            const cardStatus = card.dataset.status || '';
+            
+            let show = true;
+            
+            if (searchTerm && !title.includes(searchTerm) && !skills.includes(searchTerm)) {
+                show = false;
+            }
+            
+            if (status !== 'all' && cardStatus !== status) {
+                show = false;
+            }
+            
+            card.classList.toggle('hidden', !show);
+        });
+    }
+    
+    if (searchInput) searchInput.addEventListener('input', filterJobs);
+    if (statusFilter) statusFilter.addEventListener('change', filterJobs);
+});
+</script>
+{% endblock %}

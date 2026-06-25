@@ -1,0 +1,86 @@
+{% extends "layouts/base.html" %}
+{% block title %}All Rankings{% endblock %}
+
+{% block content %}
+<div class="recruiter-rank-bg">
+    <div class="container-fluid py-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h2 class="fw-bold mb-4"><i class="bi bi-trophy me-2 text-warning"></i>All Rankings</h2>
+            
+            <div class="d-flex gap-2 mb-4">
+                <button class="btn btn-outline-success btn-sm rounded-pill filter-btn active" data-filter="all">All</button>
+                <button class="btn btn-outline-success btn-sm rounded-pill filter-btn" data-filter="Excellent Match">Excellent</button>
+                <button class="btn btn-outline-primary btn-sm rounded-pill filter-btn" data-filter="Good Match">Good</button>
+                <button class="btn btn-outline-warning btn-sm rounded-pill filter-btn" data-filter="Average Match">Average</button>
+                <button class="btn btn-outline-danger btn-sm rounded-pill filter-btn" data-filter="Low Match">Low</button>
+            </div>
+
+            {% if rankings %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Job</th>
+                            <th>Score</th>
+                            <th>Recommendation</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rank in rankings %}
+                        <tr class="ranking-row" data-recommendation="{{ rank.recommendation }}">
+                            <td><strong>{{ rank.candidate_name }}</strong></td>
+                            <td>{{ rank.job_title }}</td>
+                            <td>
+                                <div class="progress" style="height: 6px; width: 100px;">
+                                    <div class="progress-bar bg-{{ 'success' if rank.match_percentage >= 80 else 'primary' }}" 
+                                         style="width: {{ rank.match_percentage }}%"></div>
+                                </div>
+                                <small>{{ rank.match_percentage }}%</small>
+                            </td>
+                            <td><span class="badge bg-{{ 'success' if rank.recommendation == 'Excellent Match' else 'primary' }}">{{ rank.recommendation }}</span></td>
+                            <td>{{ rank.ranked_at[:10] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-trophy display-1 text-muted"></i>
+                <h3>No Rankings Available</h3>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.recruiter-rank-bg {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+.filter-btn.active {
+    background-color: #2563EB;
+    color: white;
+}
+.ranking-row.hidden { display: none; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.ranking-row').forEach(row => {
+            row.classList.toggle('hidden', filter !== 'all' && row.dataset.recommendation !== filter);
+        });
+    });
+});
+</script>
+{% endblock %}

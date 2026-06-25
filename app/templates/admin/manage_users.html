@@ -1,0 +1,284 @@
+<!-- app/templates/admin/manage_users.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Manage Users - Admin Panel{% endblock %}
+
+{% block content %}
+<div class="admin-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+
+            <!-- Header -->
+            <div class="admin-header-card mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2><i class="bi bi-people-gear me-2"></i>Manage Users</h2>
+                        <p>View, approve, or reject all system users</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="{{ url_for('admin.pending_approvals') }}" class="btn btn-warning rounded-pill position-relative">
+                            <i class="bi bi-hourglass-split me-2"></i>Pending
+                            {% set pending_count = users|selectattr('status', 'equalto', 'pending')|list|length %}
+                            {% if pending_count > 0 %}
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ pending_count }}</span>
+                            {% endif %}
+                        </a>
+                        <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-light rounded-pill">
+                            <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-primary bg-opacity-10">
+                                <i class="bi bi-people-fill text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ users|length }}</h4>
+                                <small class="text-muted">Total Users</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-success bg-opacity-10">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ users|selectattr('status', 'equalto', 'approved')|list|length }}</h4>
+                                <small class="text-muted">Approved</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-warning bg-opacity-10">
+                                <i class="bi bi-clock-fill text-warning"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ users|selectattr('status', 'equalto', 'pending')|list|length }}</h4>
+                                <small class="text-muted">Pending</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-md-6">
+                    <div class="admin-stat-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="admin-stat-icon bg-danger bg-opacity-10">
+                                <i class="bi bi-x-circle-fill text-danger"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-0">{{ users|selectattr('status', 'equalto', 'rejected')|list|length }}</h4>
+                                <small class="text-muted">Rejected</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="admin-content-card p-3 mb-4">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <input type="text" class="admin-search-bar" id="userSearch" placeholder="Search by name or email...">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="admin-select w-100" id="roleFilter">
+                            <option value="all">All Roles</option>
+                            <option value="admin">Admin</option>
+                            <option value="recruiter">Recruiter</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="admin-select w-100" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="approved">Approved</option>
+                            <option value="pending">Pending</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="admin-btn admin-btn-outline-primary admin-btn-sm rounded-pill w-100" onclick="clearFilters()">
+                            <i class="bi bi-x-circle me-1"></i>Clear
+                        </button>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="admin-btn admin-btn-success admin-btn-sm rounded-pill w-100" onclick="approveAllPending()">
+                            <i class="bi bi-check-all me-1"></i>Approve All
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="admin-content-card p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-list-ul me-2 text-primary"></i>All Users</h5>
+
+                {% if users %}
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr class="user-row" 
+                                data-role="{{ user.role }}" 
+                                data-status="{{ user.status }}"
+                                data-name="{{ user.full_name.lower() }}"
+                                data-email="{{ user.email.lower() }}"
+                                data-userid="{{ user.user_id }}">
+                                <td><span class="text-muted">#{{ user.user_id }}</span></td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar-circle bg-{{ 'primary' if user.role == 'admin' else 'warning' if user.role == 'recruiter' else 'success' }}">
+                                            {{ user.full_name[:1].upper() }}
+                                        </div>
+                                        <div>
+                                            <strong>{{ user.full_name }}</strong>
+                                            {% if user.user_id == 1 %}
+                                            <br><small class="text-muted">System Admin</small>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><small>{{ user.email }}</small></td>
+                                <td>
+                                    {% if user.role == 'admin' %}
+                                    <span class="admin-badge admin-badge-purple"><i class="bi bi-shield-check me-1"></i>Admin</span>
+                                    {% elif user.role == 'recruiter' %}
+                                    <span class="admin-badge admin-badge-warning"><i class="bi bi-briefcase me-1"></i>Recruiter</span>
+                                    {% else %}
+                                    <span class="admin-badge admin-badge-success"><i class="bi bi-mortarboard me-1"></i>Student</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if user.status == 'approved' %}
+                                    <span class="admin-badge admin-badge-success">Approved</span>
+                                    {% elif user.status == 'pending' %}
+                                    <span class="admin-badge admin-badge-warning">Pending</span>
+                                    {% elif user.status == 'rejected' %}
+                                    <span class="admin-badge admin-badge-danger">Rejected</span>
+                                    {% endif %}
+                                </td>
+                                <td><small class="text-muted">{{ user.created_at[:10] if user.created_at else 'N/A' }}</small></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        {% if user.role != 'admin' %}
+                                            {% if user.status == 'approved' %}
+                                            <a href="{{ url_for('admin.reject_user', user_id=user.user_id) }}" 
+                                               class="admin-btn admin-btn-sm admin-btn-outline-danger rounded-pill"
+                                               onclick="return confirm('Reject {{ user.full_name }}? They will not be able to login.')">
+                                                Reject
+                                            </a>
+                                            {% elif user.status == 'rejected' %}
+                                            <a href="{{ url_for('admin.approve_user', user_id=user.user_id) }}" 
+                                               class="admin-btn admin-btn-sm admin-btn-success rounded-pill"
+                                               onclick="return confirm('Approve {{ user.full_name }}?')">
+                                                Approve
+                                            </a>
+                                            {% elif user.status == 'pending' %}
+                                            <a href="{{ url_for('admin.approve_user', user_id=user.user_id) }}" 
+                                               class="admin-btn admin-btn-sm admin-btn-success rounded-pill">
+                                                Approve
+                                            </a>
+                                            <a href="{{ url_for('admin.reject_user', user_id=user.user_id) }}" 
+                                               class="admin-btn admin-btn-sm admin-btn-outline-danger rounded-pill">
+                                                Reject
+                                            </a>
+                                            {% endif %}
+                                            <a href="{{ url_for('admin.delete_user', user_id=user.user_id) }}" 
+                                               class="admin-btn admin-btn-sm admin-btn-outline-primary rounded-pill"
+                                               onclick="return confirm('Delete {{ user.full_name }} permanently?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        {% else %}
+                                        <span class="admin-badge admin-badge-purple">System Admin</span>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">
+                    <i class="bi bi-people"></i>
+                    <h4>No Users Found</h4>
+                    <p>The system has no registered users yet.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('userSearch');
+    const roleFilter = document.getElementById('roleFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    
+    function filterUsers() {
+        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+        const role = roleFilter ? roleFilter.value : 'all';
+        const status = statusFilter ? statusFilter.value : 'all';
+        
+        document.querySelectorAll('.user-row').forEach(function(row) {
+            const name = row.dataset.name || '';
+            const email = row.dataset.email || '';
+            const userRole = row.dataset.role || '';
+            const userStatus = row.dataset.status || '';
+            
+            let show = true;
+            if (searchTerm && !name.includes(searchTerm) && !email.includes(searchTerm)) show = false;
+            if (role !== 'all' && userRole !== role) show = false;
+            if (status !== 'all' && userStatus !== status) show = false;
+            
+            row.style.display = show ? '' : 'none';
+        });
+    }
+    
+    if (searchInput) searchInput.addEventListener('input', filterUsers);
+    if (roleFilter) roleFilter.addEventListener('change', filterUsers);
+    if (statusFilter) statusFilter.addEventListener('change', filterUsers);
+});
+
+function clearFilters() {
+    document.getElementById('userSearch').value = '';
+    document.getElementById('roleFilter').value = 'all';
+    document.getElementById('statusFilter').value = 'all';
+    document.querySelectorAll('.user-row').forEach(r => r.style.display = '');
+}
+
+function approveAllPending() {
+    const pending = document.querySelectorAll('.user-row[data-status="pending"]');
+    if (pending.length === 0) { alert('No pending users.'); return; }
+    if (confirm(`Approve all ${pending.length} pending users?`)) {
+        pending.forEach(r => window.location.href = `/admin/approve-user/${r.dataset.userid}`);
+    }
+}
+</script>
+{% endblock %}

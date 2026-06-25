@@ -1,0 +1,203 @@
+<!-- app/templates/auth/signup.html -->
+{% extends "layouts/base.html" %} {% block title %}Sign Up - AI Resume Screening{% endblock %} {%
+block content %}
+<div class="auth-container">
+  <div class="auth-card glass-card">
+    <div class="auth-header text-center mb-4">
+      <i class="bi bi-person-plus text-primary" style="font-size: 3rem"></i>
+      <h2>Create Account</h2>
+      <p class="text-muted">Join the AI recruitment revolution</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.signup') }}">
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label for="full_name" class="form-label">Full Name</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input
+            type="text"
+            class="form-control"
+            id="full_name"
+            name="full_name"
+            required
+            placeholder="Muneeb"
+          />
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            required
+            placeholder="your@email.com"
+          />
+        </div>
+      </div>
+
+      <!-- Role Selection - NEW -->
+      <div class="mb-3">
+        <label for="role" class="form-label">I want to</label>
+        <div class="role-selection">
+          <div class="row g-3">
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="role" id="role_student" value="student" checked>
+              <label class="btn btn-outline-success w-100 role-option" for="role_student">
+                <i class="bi bi-mortarboard-fill display-6 d-block mb-2"></i>
+                <strong>Student</strong>
+                <br>
+                <small class="text-muted">Find jobs & apply</small>
+                <br>
+                <span class="badge bg-success mt-1">Instant Access</span>
+              </label>
+            </div>
+            <div class="col-6">
+              <input type="radio" class="btn-check" name="role" id="role_recruiter" value="recruiter">
+              <label class="btn btn-outline-warning w-100 role-option" for="role_recruiter">
+                <i class="bi bi-briefcase-fill display-6 d-block mb-2"></i>
+                <strong>Recruiter</strong>
+                <br>
+                <small class="text-muted">Post jobs & hire</small>
+                <br>
+                <span class="badge bg-warning text-dark mt-1">Approval Required</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            required
+            placeholder="Min 6 characters"
+          />
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-4">
+        <label for="confirm_password" class="form-label">Confirm Password</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+          <input
+            type="password"
+            class="form-control"
+            id="confirm_password"
+            name="confirm_password"
+            required
+            placeholder="Re-enter password"
+          />
+        </div>
+      </div>
+
+      <!-- Terms Checkbox -->
+      <div class="mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="terms" required>
+          <label class="form-check-label small" for="terms">
+            I agree to the <a href="{{ url_for('main.privacy') }}" class="text-primary">Privacy Policy</a> and 
+            <a href="{{ url_for('main.terms') }}" class="text-primary">Terms of Service</a>
+          </label>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-primary w-100 mb-3">
+        <i class="bi bi-person-check me-2"></i>Create Account
+      </button>
+
+      <!-- Info Box -->
+      <div class="alert alert-info small mb-3" role="alert">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Note:</strong> 
+        <span id="studentNote">Students get instant access.</span>
+        <span id="recruiterNote" style="display:none;">Recruiters require admin approval (24-48 hours).</span>
+      </div>
+
+      <!-- Login Link -->
+      <p class="text-center mb-0">
+        Already have an account? <a href="{{ url_for('auth.login') }}">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<style>
+.role-option {
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  height: 100%;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+  border: 2px solid #E2E8F0;
+}
+
+.role-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-check:checked + .role-option {
+  border-color: #2563EB;
+  background: #effff6;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-check:checked + .btn-outline-success {
+  border-color: #10B981;
+  background: #6cee93;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.btn-check:checked + .btn-outline-warning {
+  border-color: #F59E0B;
+  background: #FFFBEB;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Toggle info message based on selected role
+document.addEventListener('DOMContentLoaded', function() {
+  const studentRadio = document.getElementById('role_student');
+  const recruiterRadio = document.getElementById('role_recruiter');
+  const studentNote = document.getElementById('studentNote');
+  const recruiterNote = document.getElementById('recruiterNote');
+  
+  function updateNote() {
+    if (recruiterRadio.checked) {
+      studentNote.style.display = 'none';
+      recruiterNote.style.display = 'inline';
+    } else {
+      studentNote.style.display = 'inline';
+      recruiterNote.style.display = 'none';
+    }
+  }
+  
+  studentRadio.addEventListener('change', updateNote);
+  recruiterRadio.addEventListener('change', updateNote);
+  
+  // Initial state
+  updateNote();
+});
+</script>
+{% endblock %}

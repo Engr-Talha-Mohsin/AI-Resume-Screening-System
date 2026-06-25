@@ -1,0 +1,93 @@
+<!-- app/templates/admin/manage_jobs.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Manage Jobs - Admin{% endblock %}
+
+{% block content %}
+<div class="admin-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+
+            <!-- Header -->
+            <div class="admin-header-card mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2><i class="bi bi-briefcase me-2"></i>Manage All Jobs</h2>
+                        <p>Monitor and manage all job postings in the system</p>
+                    </div>
+                    <a href="{{ url_for('admin.admin_dashboard') }}" class="btn btn-light rounded-pill">
+                        <i class="bi bi-arrow-left me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Jobs Table -->
+            <div class="admin-content-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-list-ul me-2 text-primary"></i>All Jobs</h5>
+                    <input type="text" class="admin-search-bar" id="searchJobs" placeholder="Search jobs by title..." style="max-width: 300px;">
+                </div>
+
+                {% if jobs %}
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Job Title</th>
+                                <th>Company</th>
+                                <th>Posted By</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for job in jobs %}
+                            <tr class="job-row" data-title="{{ job.job_title.lower() }}">
+                                <td><span class="text-muted">#{{ job.job_id }}</span></td>
+                                <td>
+                                    <strong>{{ job.job_title }}</strong>
+                                </td>
+                                <td>{{ job.company_name if job.company_name else 'N/A' }}</td>
+                                <td>{{ job.created_by_name if job.created_by_name else 'Unknown' }}</td>
+                                <td>
+                                    <span class="admin-badge admin-badge-{{ 'success' if job.status == 'active' else 'warning' }}">
+                                        {{ job.status.title() if job.status else 'Unknown' }}
+                                    </span>
+                                </td>
+                                <td><small class="text-muted">{{ job.created_at[:10] if job.created_at else 'N/A' }}</small></td>
+                                <td>
+                                    <a href="{{ url_for('admin.toggle_job_status', job_id=job.job_id) }}" 
+                                       class="admin-btn admin-btn-sm admin-btn-{{ 'outline-danger' if job.status == 'active' else 'outline-primary' }} rounded-pill">
+                                        {{ 'Deactivate' if job.status == 'active' else 'Activate' }}
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="admin-empty-state">
+                    <i class="bi bi-briefcase"></i>
+                    <h4>No Jobs Found</h4>
+                    <p>Jobs will appear here once recruiters start posting.</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('searchJobs').addEventListener('input', function() {
+    const s = this.value.toLowerCase();
+    document.querySelectorAll('.job-row').forEach(r => {
+        r.style.display = r.dataset.title.includes(s) ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}

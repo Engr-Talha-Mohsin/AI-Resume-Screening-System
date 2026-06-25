@@ -1,0 +1,76 @@
+<!-- analytics.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+<div class="recruiter-analytics-bg">
+    <div class="container-fluid py-4">
+        <h2 class="fw-bold mb-4"><i class="bi bi-graph-up me-2 text-info"></i>Recruitment Analytics</h2>
+        
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold mb-4">Top Candidates by Match Score</h5>
+                    <canvas id="matchChart" height="300"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold mb-4">Recommendation Distribution</h5>
+                    <canvas id="pieChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.recruiter-analytics-bg {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = {{ data.labels|tojson }};
+const scores = {{ data.scores|tojson }};
+const recommendations = {{ data.recommendations|tojson }};
+
+new Chart(document.getElementById('matchChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Match Score (%)',
+            data: scores,
+            backgroundColor: scores.map(s => s >= 80 ? '#10B981' : s >= 65 ? '#3B82F6' : '#F59E0B'),
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { max: 100 } }
+    }
+});
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+        labels: Object.keys(recommendations),
+        datasets: [{
+            data: Object.values(recommendations),
+            backgroundColor: ['#10B981', '#3B82F6', '#F59E0B', '#EF4444']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+</script>
+{% endblock %}

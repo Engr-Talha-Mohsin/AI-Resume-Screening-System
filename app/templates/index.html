@@ -1,0 +1,907 @@
+<!-- app/templates/index.html -->
+{% extends "layouts/base.html" %} {% block title %}AI Resume Screening System - Intelligent Recruitment Platform{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section" id="home">
+  <!-- Animated background elements -->
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+  
+  <!-- Grid pattern overlay -->
+  <div class="hero-grid-overlay"></div>
+  
+  <div class="container">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-7 hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>AI-Powered Recruitment Platform</span>
+        </div>
+        <h1 class="hero-title">
+          Intelligent <span class="text-gradient">Resume Screening</span> for Modern Teams
+        </h1>
+        <p class="hero-description">
+          Transform your recruitment process with AI-powered resume parsing, 
+          automatic skill matching, and intelligent candidate ranking. 
+          Save 10x time and find the best talent faster.
+        </p>
+        
+        <div class="hero-actions">
+          <a href="{{ url_for('auth.signup') }}" class="btn btn-hero-primary">
+            <i class="bi bi-rocket-takeoff me-2"></i>Get Started Free
+          </a>
+          <a href="#features" class="btn btn-hero-secondary">
+            <i class="bi bi-play-circle me-2"></i>See How It Works
+          </a>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="stat-value">
+              <span class="counter">98</span><span class="stat-suffix">%</span>
+            </div>
+            <span class="stat-label">Matching Accuracy</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <div class="stat-value">
+              <span class="counter">10</span><span class="stat-suffix">x</span>
+            </div>
+            <span class="stat-label">Faster Screening</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <div class="stat-value">
+              <span class="counter">5000</span><span class="stat-suffix">+</span>
+            </div>
+            <span class="stat-label">Resumes Processed</span>
+          </div>
+        </div>
+        
+        <div class="hero-trusted">
+          <span class="trusted-label">Trusted by recruiters worldwide</span>
+          <div class="trusted-avatars">
+            <div class="avatar-circle">JD</div>
+            <div class="avatar-circle">MK</div>
+            <div class="avatar-circle">AL</div>
+            <div class="avatar-circle">RS</div>
+            <div class="avatar-circle count">+50</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="hero-visual">
+          <div class="hero-dashboard-preview">
+            <div class="preview-header">
+              <div class="preview-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-title">AI Matching Engine</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-card">
+                <div class="preview-avatar">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="preview-info">
+                  <div class="preview-line short"></div>
+                  <div class="preview-line medium"></div>
+                </div>
+                <div class="preview-score">92%</div>
+              </div>
+              <div class="preview-card">
+                <div class="preview-avatar">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="preview-info">
+                  <div class="preview-line short"></div>
+                  <div class="preview-line medium"></div>
+                </div>
+                <div class="preview-score high">87%</div>
+              </div>
+              <div class="preview-card">
+                <div class="preview-avatar">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="preview-info">
+                  <div class="preview-line short"></div>
+                  <div class="preview-line medium"></div>
+                </div>
+                <div class="preview-score medium">65%</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Floating elements -->
+          <div class="floating-element resume-icon">
+            <i class="bi bi-file-earmark-text-fill"></i>
+          </div>
+          <div class="floating-element ai-icon">
+            <i class="bi bi-cpu-fill"></i>
+          </div>
+          <div class="floating-element check-icon">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-badge">Features</span>
+      <h2 class="section-title">Everything You Need to Hire Faster</h2>
+      <p class="section-description">Powerful tools to streamline your entire recruitment workflow</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon-bg"></div>
+            <i class="bi bi-file-earmark-pdf feature-icon-main"></i>
+          </div>
+          <h4>Smart Resume Parsing</h4>
+          <p>Automatically extract candidate details from PDF and DOCX files with high accuracy</p>
+          <a href="#" class="feature-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon-bg"></div>
+            <i class="bi bi-cpu feature-icon-main"></i>
+          </div>
+          <h4>NLP Text Analysis</h4>
+          <p>Advanced natural language processing for intelligent skill and experience extraction</p>
+          <a href="#" class="feature-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon-bg"></div>
+            <i class="bi bi-graph-up-arrow feature-icon-main"></i>
+          </div>
+          <h4>ATS Match Scoring</h4>
+          <p>Proprietary matching algorithm with TF-IDF and cosine similarity for accurate scores</p>
+          <a href="#" class="feature-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper">
+            <div class="feature-icon-bg"></div>
+            <i class="bi bi-bar-chart-line feature-icon-main"></i>
+          </div>
+          <h4>Visual Analytics</h4>
+          <p>Interactive dashboards with real-time insights into your recruitment pipeline</p>
+          <a href="#" class="feature-link">Learn more <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section" id="how-it-works">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-badge">Process</span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-description">Three simple steps to find your perfect candidates</p>
+    </div>
+
+    <div class="steps-container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="step-card">
+            <div class="step-number-wrapper">
+              <span class="step-number">01</span>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-icon">
+              <i class="bi bi-file-earmark-plus"></i>
+            </div>
+            <h4>Post Job Description</h4>
+            <p>Create detailed job postings with required skills, qualifications, and experience levels</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card">
+            <div class="step-number-wrapper">
+              <span class="step-number">02</span>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-icon">
+              <i class="bi bi-cloud-upload"></i>
+            </div>
+            <h4>Upload Candidate Resumes</h4>
+            <p>Upload resumes in bulk and let AI automatically parse and categorize them</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step-card">
+            <div class="step-number-wrapper">
+              <span class="step-number">03</span>
+            </div>
+            <div class="step-icon">
+              <i class="bi bi-trophy"></i>
+            </div>
+            <h4>Get Ranked Results</h4>
+            <p>Receive AI-ranked candidate list with match percentages and recommendations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-wrapper">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h2 class="cta-title">Ready to Revolutionize Your Hiring Process?</h2>
+          <p class="cta-description">Join thousands of companies using AI to find top talent faster and more efficiently.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="{{ url_for('auth.signup') }}" class="btn btn-cta">
+            <i class="bi bi-rocket-takeoff me-2"></i>Get Started Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ==================== HERO SECTION ==================== */
+.hero-section {
+  background: linear-gradient(160deg, #0a0e1a 0%, #0f1729 30%, #131b33 60%, #0a0e1a 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.hero-bg-shapes .shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.03;
+}
+
+.shape-1 {
+  width: 600px;
+  height: 600px;
+  background: #3B82F6;
+  top: -200px;
+  right: -100px;
+  animation: shapeFloat 20s ease-in-out infinite;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: #10B981;
+  bottom: -100px;
+  left: -50px;
+  animation: shapeFloat 15s ease-in-out infinite reverse;
+}
+
+.shape-3 {
+  width: 300px;
+  height: 300px;
+  background: #8B5CF6;
+  top: 50%;
+  right: 30%;
+  animation: shapeFloat 18s ease-in-out infinite;
+}
+
+.shape-4 {
+  width: 200px;
+  height: 200px;
+  background: #F59E0B;
+  top: 20%;
+  left: 10%;
+  animation: shapeFloat 12s ease-in-out infinite reverse;
+}
+
+@keyframes shapeFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -30px) scale(1.05); }
+  50% { transform: translate(-20px, 20px) scale(0.95); }
+  75% { transform: translate(-30px, -20px) scale(1.02); }
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.5;
+}
+
+.hero-content {
+  padding: 120px 0 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #60A5FA;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #10B981;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #3B82F6, #10B981, #8B5CF6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  color: #94A3B8;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  max-width: 550px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.btn-hero-primary {
+  background: linear-gradient(135deg, #2563EB, #3B82F6);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-hero-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.5);
+  color: white;
+}
+
+.btn-hero-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #CBD5E1;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.stat-suffix {
+  color: #3B82F6;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.hero-stat-divider {
+  width: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+.hero-trusted {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.trusted-label {
+  font-size: 0.85rem;
+  color: #64748B;
+}
+
+.trusted-avatars {
+  display: flex;
+}
+
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 2px solid #0a0e1a;
+  margin-left: -10px;
+}
+
+.avatar-circle:first-child { margin-left: 0; }
+
+.avatar-circle.count {
+  background: rgba(255,255,255,0.1);
+  font-size: 0.7rem;
+}
+
+/* Hero Visual */
+.hero-visual {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-dashboard-preview {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.preview-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.preview-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #EF4444;
+}
+
+.preview-dots span:nth-child(2) { background: #F59E0B; }
+.preview-dots span:nth-child(3) { background: #10B981; }
+
+.preview-title {
+  color: #94A3B8;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.preview-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+}
+
+.preview-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60A5FA;
+}
+
+.preview-info { flex: 1; }
+
+.preview-line {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+
+.preview-line.short { width: 60%; }
+.preview-line.medium { width: 80%; }
+
+.preview-score {
+  font-weight: 700;
+  color: #10B981;
+  font-size: 1.1rem;
+}
+
+.preview-score.high { color: #10B981; }
+.preview-score.medium { color: #F59E0B; }
+
+.floating-element {
+  position: absolute;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 1.5rem;
+  animation: floatElement 4s ease-in-out infinite;
+}
+
+.resume-icon { top: 10%; left: 0; color: #3B82F6; animation-delay: 0s; }
+.ai-icon { bottom: 20%; right: 0; color: #10B981; animation-delay: 1.5s; }
+.check-icon { top: 40%; right: -10%; color: #8B5CF6; animation-delay: 3s; }
+
+@keyframes floatElement {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ==================== SECTIONS COMMON ==================== */
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-badge {
+  display: inline-block;
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563EB;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.5px;
+}
+
+.section-description {
+  font-size: 1.1rem;
+  color: #64748B;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ==================== FEATURES SECTION ==================== */
+.features-section {
+  padding: 100px 0;
+  background: #FFFFFF;
+  position: relative;
+}
+
+.feature-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  height: 100%;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(135deg, #3B82F6, #10B981);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  border-color: transparent;
+}
+
+.feature-icon-wrapper {
+  position: relative;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 1.5rem;
+}
+
+.feature-icon-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(16, 185, 129, 0.1));
+  border-radius: 18px;
+  transform: rotate(45deg);
+  transition: all 0.4s ease;
+}
+
+.feature-card:hover .feature-icon-bg {
+  transform: rotate(0deg);
+  background: linear-gradient(135deg, #3B82F6, #10B981);
+}
+
+.feature-icon-main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  color: #2563EB;
+  transition: all 0.4s ease;
+}
+
+.feature-card:hover .feature-icon-main {
+  color: #FFFFFF;
+}
+
+.feature-card h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #1E293B;
+}
+
+.feature-card p {
+  color: #64748B;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.feature-link {
+  color: #2563EB;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.feature-link i {
+  transition: transform 0.3s ease;
+}
+
+.feature-link:hover i {
+  transform: translateX(5px);
+}
+
+/* ==================== HOW IT WORKS SECTION ==================== */
+.how-it-works-section {
+  padding: 100px 0;
+  background: #F8FAFC;
+  position: relative;
+}
+
+.step-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.step-card:hover {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  transform: translateY(-5px);
+}
+
+.step-number-wrapper {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.step-number {
+  display: inline-block;
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #3B82F6, #10B981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.step-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 1.8rem;
+  color: #3B82F6;
+  transition: all 0.3s ease;
+}
+
+.step-card:hover .step-icon {
+  background: linear-gradient(135deg, #3B82F6, #10B981);
+  color: white;
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.step-card h4 {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #1E293B;
+}
+
+.step-card p {
+  color: #64748B;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* ==================== CTA SECTION ==================== */
+.cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #0a0e1a, #131b33);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-wrapper {
+  background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(16,185,129,0.1));
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 3rem;
+  backdrop-filter: blur(10px);
+}
+
+.cta-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+}
+
+.cta-description {
+  font-size: 1.1rem;
+  color: #94A3B8;
+  margin-bottom: 0;
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, #2563EB, #10B981);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.6);
+  color: white;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 991px) {
+  .hero-title { font-size: 2.5rem; }
+  .hero-description { font-size: 1rem; }
+  .hero-visual { display: none; }
+  .section-title { font-size: 2rem; }
+  .cta-title { font-size: 1.5rem; }
+}
+
+@media (max-width: 767px) {
+  .hero-title { font-size: 2rem; }
+  .hero-content { padding: 100px 0 60px; }
+  .hero-stats { gap: 1rem; }
+  .stat-value { font-size: 1.5rem; }
+  .section-title { font-size: 1.75rem; }
+  .cta-wrapper { padding: 2rem; text-align: center; }
+  .cta-wrapper .text-lg-end { text-align: center !important; margin-top: 1.5rem; }
+}
+</style>
+{% endblock %}

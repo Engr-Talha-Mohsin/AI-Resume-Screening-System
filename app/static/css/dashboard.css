@@ -1,0 +1,178 @@
+/* app/static/css/dashboard.css */
+/* Dashboard Styles */
+
+.dashboard-container {
+    padding-top: 80px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: var(--white);
+    border-radius: 16px;
+}
+
+.welcome-card h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.welcome-card p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.welcome-card .btn-primary {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.welcome-card .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Statistics Cards */
+.stat-card {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.stat-info p {
+    color: var(--text-light);
+    margin: 0;
+}
+
+/* Upload Area */
+.upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #F8FAFC;
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: #EFF6FF;
+}
+
+.upload-area.dragover {
+    border-color: var(--primary);
+    background: #DBEAFE;
+    transform: scale(1.02);
+}
+
+/* Rankings Table */
+.match-score-cell {
+    min-width: 200px;
+}
+
+.match-score-value {
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+/* Search and Filter */
+.search-box {
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+.search-box input {
+    padding-left: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.filter-chip {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-chip:hover,
+.filter-chip.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+/* Analytics Cards */
+.analytics-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.analytics-card h4 {
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Sidebar (if needed) */
+.sidebar {
+    background: var(--secondary);
+    min-height: 100vh;
+    padding: 2rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+}
+
+.sidebar .nav-link {
+    padding: 0.75rem 1rem !important;
+    border-radius: 8px;
+    margin-bottom: 0.25rem;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Tables */
+@media (max-width: 768px) {
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .welcome-card .d-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+}

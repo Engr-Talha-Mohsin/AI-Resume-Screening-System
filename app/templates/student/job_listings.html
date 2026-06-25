@@ -1,0 +1,328 @@
+<!-- app/templates/student/job_listings.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Job Listings - Student Portal{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="welcome-card student-gradient p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap">
+                        <div>
+                            <h1 class="mb-2">
+                                <i class="bi bi-briefcase me-2"></i>Available Jobs
+                            </h1>
+                            <p class="text-white-50 mb-0">Find and apply to jobs that match your skills</p>
+                        </div>
+                        <div>
+                            {% if not has_resume %}
+                            <a href="{{ url_for('student.upload_resume') }}" class="btn btn-light">
+                                <i class="bi bi-exclamation-triangle me-2"></i>Upload Resume First
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Resume Warning -->
+        {% if not has_resume %}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>No Resume Found!</strong> You need to upload your resume before applying for jobs.
+            <a href="{{ url_for('student.upload_resume') }}" class="alert-link">Upload Resume Now</a>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+
+        <!-- Search and Filters -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="glass-card p-3">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="search-box">
+                                <i class="bi bi-search"></i>
+                                <input type="text" class="form-control" id="jobSearch" placeholder="Search jobs by title, skills, or company...">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="jobTypeFilter">
+                                <option value="">All Job Types</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Internship">Internship</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select" id="locationFilter">
+                                <option value="">All Locations</option>
+                                <option value="Remote">Remote</option>
+                                <option value="On-site">On-site</option>
+                                <option value="Hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Listings -->
+        {% if jobs %}
+        <div class="row g-4" id="jobListings">
+            {% for job in jobs %}
+            <div class="col-lg-6 job-card-wrapper" 
+                 data-title="{{ job.job_title.lower() }}" 
+                 data-skills="{{ job.required_skills.lower() }}"
+                 data-company="{{ job.company_name.lower() if job.company_name else '' }}"
+                 data-type="{{ job.job_type.lower() if job.job_type else '' }}"
+                 data-location="{{ job.location.lower() if job.location else '' }}">
+                <div class="glass-card p-4 h-100 job-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5 class="mb-1">{{ job.job_title }}</h5>
+                            <p class="text-muted small mb-0">
+                                <i class="bi bi-building me-1"></i>
+                                {{ job.company_name if job.company_name else 'Company Name' }}
+                            </p>
+                        </div>
+                        <span class="badge bg-{{ 'success' if job.job_type == 'Full-time' else 'info' if job.job_type == 'Remote' else 'warning' }}">
+                            {{ job.job_type if job.job_type else 'Full-time' }}
+                        </span>
+                    </div>
+
+                    <div class="mb-3">
+                        <p class="text-muted small">
+                            <i class="bi bi-geo-alt me-1"></i>{{ job.location if job.location else 'Not Specified' }}
+                            {% if job.salary_range %}
+                            <span class="ms-3">
+                                <i class="bi bi-currency-dollar me-1"></i>{{ job.salary_range }}
+                            </span>
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6 class="fw-bold">Required Skills:</h6>
+                        <div class="skills-container">
+                            {% if job.required_skills %}
+                                {% for skill in job.required_skills.split(',')[:5] %}
+                                <span class="badge bg-light text-dark me-1 mb-1 skill-badge">{{ skill.strip() }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <span class="text-muted">No specific skills required</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6 class="fw-bold">Description:</h6>
+                        <p class="text-muted small job-description">
+                            {{ job.job_description[:150] }}{% if job.job_description|length > 150 %}...{% endif %}
+                        </p>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-auto">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar me-1"></i>Posted: {{ job.created_at[:10] if job.created_at else 'N/A' }}
+                        </small>
+                        <div>
+                            <button type="button" class="btn btn-outline-primary btn-sm me-2" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#jobModal{{ job.job_id }}">
+                                <i class="bi bi-eye me-1"></i>View Details
+                            </button>
+                            {% if has_resume %}
+                            <button type="button" class="btn btn-success btn-sm" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#applyModal{{ job.job_id }}">
+                                <i class="bi bi-send me-1"></i>Apply Now
+                            </button>
+                            {% else %}
+                            <a href="{{ url_for('student.upload_resume') }}" class="btn btn-warning btn-sm">
+                                <i class="bi bi-upload me-1"></i>Upload Resume
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Detail Modal -->
+            <div class="modal fade" id="jobModal{{ job.job_id }}" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">{{ job.job_title }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <h6>Company:</h6>
+                                <p>{{ job.company_name if job.company_name else 'Not Specified' }}</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6>Location:</h6>
+                                <p>{{ job.location if job.location else 'Not Specified' }}</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6>Job Type:</h6>
+                                <p>{{ job.job_type if job.job_type else 'Not Specified' }}</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6>Required Skills:</h6>
+                                <p>{{ job.required_skills if job.required_skills else 'Not Specified' }}</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6>Full Description:</h6>
+                                <p>{{ job.job_description }}</p>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            {% if has_resume %}
+                            <button type="button" class="btn btn-success" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#applyModal{{ job.job_id }}">
+                                Apply Now
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apply Modal -->
+            {% if has_resume %}
+            <div class="modal fade" id="applyModal{{ job.job_id }}" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Apply for {{ job.job_title }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Select a resume to apply with:</p>
+                            {% if resumes %}
+                            <div class="list-group">
+                                {% for resume in resumes %}
+                                <a href="{{ url_for('student.apply_job', job_id=job.job_id, resume_id=resume.resume_id) }}" 
+                                   class="list-group-item list-group-item-action">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">{{ resume.candidate_name }}</h6>
+                                            <small class="text-muted">
+                                                Uploaded: {{ resume.uploaded_at[:10] if resume.uploaded_at else 'N/A' }}
+                                            </small>
+                                        </div>
+                                        <span class="badge bg-primary">Select</span>
+                                    </div>
+                                </a>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="text-muted">No resumes available.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-briefcase display-1 text-muted"></i>
+            <h4 class="mt-3">No Jobs Available</h4>
+            <p class="text-muted">Check back later for new job postings.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.student-gradient {
+    background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+}
+
+.job-card {
+    transition: all 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.skill-badge {
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+    border: 1px solid #E2E8F0;
+}
+
+.job-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.job-card-wrapper {
+    transition: all 0.3s ease;
+}
+
+.job-card-wrapper.hidden {
+    display: none;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const jobSearch = document.getElementById('jobSearch');
+    const jobTypeFilter = document.getElementById('jobTypeFilter');
+    const locationFilter = document.getElementById('locationFilter');
+    
+    function filterJobs() {
+        const searchTerm = jobSearch.value.toLowerCase();
+        const jobType = jobTypeFilter.value.toLowerCase();
+        const location = locationFilter.value.toLowerCase();
+        
+        document.querySelectorAll('.job-card-wrapper').forEach(function(card) {
+            const title = card.dataset.title || '';
+            const skills = card.dataset.skills || '';
+            const company = card.dataset.company || '';
+            const type = card.dataset.type || '';
+            const loc = card.dataset.location || '';
+            
+            let show = true;
+            
+            if (searchTerm && !title.includes(searchTerm) && 
+                !skills.includes(searchTerm) && !company.includes(searchTerm)) {
+                show = false;
+            }
+            
+            if (jobType && !type.includes(jobType)) {
+                show = false;
+            }
+            
+            if (location && !loc.includes(location)) {
+                show = false;
+            }
+            
+            card.classList.toggle('hidden', !show);
+        });
+    }
+    
+    if (jobSearch) jobSearch.addEventListener('input', filterJobs);
+    if (jobTypeFilter) jobTypeFilter.addEventListener('change', filterJobs);
+    if (locationFilter) locationFilter.addEventListener('change', filterJobs);
+});
+</script>
+{% endblock %}

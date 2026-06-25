@@ -1,0 +1,291 @@
+<!-- app/templates/student/upload_resume.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Upload Resume - Student Portal{% endblock %}
+
+{% block content %}
+<div class="student-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    
+                    <!-- Upload Card -->
+                    <div class="admin-content-card p-5">
+                        <div class="text-center mb-4">
+                            <div class="upload-icon-circle bg-success bg-opacity-10 mx-auto mb-3">
+                                <i class="bi bi-file-earmark-arrow-up text-success display-5"></i>
+                            </div>
+                            <h2 class="fw-bold">Upload Your Resume</h2>
+                            <p class="text-muted">
+                                Upload your resume in PDF or DOCX format. Our AI will automatically parse and extract your information.
+                            </p>
+                        </div>
+
+                        <form method="POST" action="{{ url_for('student.upload_resume') }}" 
+                              enctype="multipart/form-data" id="resumeUploadForm">
+                            
+                            <!-- Upload Area -->
+                            <div class="upload-zone mb-4" id="uploadArea">
+                                <i class="bi bi-cloud-upload display-3 text-success mb-3"></i>
+                                <h4>Drag & Drop Your Resume Here</h4>
+                                <p class="text-muted">or click to browse files</p>
+                                <div class="supported-formats mt-3">
+                                    <span class="badge bg-light text-dark me-2">
+                                        <i class="bi bi-file-pdf text-danger me-1"></i>PDF
+                                    </span>
+                                    <span class="badge bg-light text-dark me-2">
+                                        <i class="bi bi-file-word text-primary me-1"></i>DOCX
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-file-text text-secondary me-1"></i>TXT
+                                    </span>
+                                </div>
+                                <p class="small text-muted mt-2">Maximum file size: 16MB</p>
+                                <input type="file" class="form-control d-none" id="resumeFile" 
+                                       name="resume_file" accept=".pdf,.docx,.doc,.txt" required>
+                            </div>
+
+                            <!-- File Info Preview -->
+                            <div id="fileInfo" class="mb-4 d-none">
+                                <div class="file-preview-card">
+                                    <div class="d-flex align-items-center p-3 bg-light rounded-3">
+                                        <div class="file-icon me-3">
+                                            <i class="bi bi-file-earmark-text display-6 text-success"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1" id="fileName">resume.pdf</h6>
+                                            <small class="text-muted" id="fileSize">2.5 MB</small>
+                                            <div class="progress mt-2" style="height: 4px;">
+                                                <div class="progress-bar bg-success" style="width: 100%"></div>
+                                            </div>
+                                        </div>
+                                        <button type="button" class="btn btn-outline-danger btn-sm ms-3" id="removeFile">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tips Section -->
+                            <div class="tips-card bg-light p-4 rounded-3 mb-4">
+                                <h6><i class="bi bi-lightbulb text-warning me-2"></i>Tips for Better Results:</h6>
+                                <ul class="list-unstyled mt-2">
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Use a clear, well-formatted resume
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Include your skills and technologies
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Mention educational background
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Add work experience details
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill" id="submitBtn" disabled>
+                                <i class="bi bi-upload me-2"></i>Upload & Parse Resume
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Already Uploaded Resumes -->
+                    {% if resumes %}
+                    <div class="admin-content-card p-4 mt-4">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-files me-2"></i>Your Uploaded Resumes</h5>
+                        {% for resume in resumes %}
+                        <div class="resume-item d-flex justify-content-between align-items-center p-3 bg-light rounded-3 mb-2">
+                            <div>
+                                <i class="bi bi-file-earmark-text me-2 text-primary"></i>
+                                <strong>{{ resume.candidate_name }}</strong>
+                                <br>
+                                <small class="text-muted">Uploaded: {{ resume.uploaded_at[:10] if resume.uploaded_at else 'N/A' }}</small>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary rounded-pill" 
+                                        onclick="openEditModal({{ resume.resume_id }}, '{{ resume.candidate_name }}')">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </button>
+                                <a href="{{ url_for('student.delete_resume', resume_id=resume.resume_id) }}" 
+                                   class="btn btn-sm btn-outline-danger rounded-pill"
+                                   onclick="return confirm('Delete this resume?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Name Modal -->
+<div class="modal fade" id="editNameModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="fw-bold"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Candidate Name</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="editNameForm" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Candidate Name</label>
+                        <input type="text" class="form-control form-control-lg" id="editCandidateName" 
+                               name="candidate_name" required placeholder="Enter correct name">
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">
+                        <i class="bi bi-check-lg me-1"></i>Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.student-page-bg {
+    background: linear-gradient(135deg, #F0FDF4 0%, #F8FAFC 100%);
+    min-height: 100vh;
+}
+
+.upload-icon-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-zone {
+    border: 3px dashed #10B981;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #F0FDF4;
+}
+
+.upload-zone:hover {
+    border-color: #059669;
+    background: #DCFCE7;
+    transform: scale(1.01);
+}
+
+.upload-zone.dragover {
+    border-color: #059669;
+    background: #BBF7D0;
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+}
+
+.tips-card {
+    border-left: 4px solid #F59E0B;
+}
+
+.resume-item {
+    transition: all 0.2s ease;
+}
+
+.resume-item:hover {
+    background: #E2E8F0 !important;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('resumeFile');
+    const fileInfo = document.getElementById('fileInfo');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const removeFile = document.getElementById('removeFile');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    uploadArea.addEventListener('click', () => fileInput.click());
+    
+    fileInput.addEventListener('change', function() {
+        if (this.files.length > 0) handleFile(this.files[0]);
+    });
+    
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            handleFile(e.dataTransfer.files[0]);
+        }
+    });
+    
+    removeFile.addEventListener('click', function(e) {
+        e.stopPropagation();
+        fileInput.value = '';
+        fileInfo.classList.add('d-none');
+        submitBtn.disabled = true;
+    });
+    
+    function handleFile(file) {
+        const allowedTypes = ['pdf', 'docx', 'doc', 'txt'];
+        const extension = file.name.split('.').pop().toLowerCase();
+        
+        if (!allowedTypes.includes(extension)) {
+            alert('Invalid file type. Please upload PDF, DOCX, DOC, or TXT files.');
+            fileInput.value = '';
+            return;
+        }
+        
+        if (file.size > 16 * 1024 * 1024) {
+            alert('File size exceeds 16MB limit.');
+            fileInput.value = '';
+            return;
+        }
+        
+        fileName.textContent = file.name;
+        fileSize.textContent = formatFileSize(file.size);
+        fileInfo.classList.remove('d-none');
+        submitBtn.disabled = false;
+    }
+    
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+});
+
+// Edit Name Modal
+function openEditModal(resumeId, currentName) {
+    document.getElementById('editNameForm').action = '/student/edit-resume-name/' + resumeId;
+    document.getElementById('editCandidateName').value = currentName;
+    new bootstrap.Modal(document.getElementById('editNameModal')).show();
+}
+</script>
+{% endblock %}

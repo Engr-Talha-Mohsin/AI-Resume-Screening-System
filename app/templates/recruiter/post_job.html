@@ -1,0 +1,94 @@
+<!-- post_job.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Post a Job{% endblock %}
+
+{% block content %}
+<div class="recruiter-form-bg">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg rounded-4 p-5">
+                    <div class="text-center mb-4">
+                        <div class="icon-circle bg-primary bg-opacity-10 mx-auto mb-3">
+                            <i class="bi bi-briefcase-fill text-primary display-5"></i>
+                        </div>
+                        <h2 class="fw-bold">Post a New Job</h2>
+                        <p class="text-muted">Fill in the details to find the best candidates</p>
+                    </div>
+                    
+                    <form method="POST" action="{{ url_for('recruiter.post_job') }}">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label fw-semibold">Job Title *</label>
+                                <input type="text" class="form-control form-control-lg" name="job_title" required 
+                                       placeholder="e.g., Senior Python Developer">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Job Type</label>
+                                <select class="form-select form-select-lg" name="job_type">
+                                    <option value="Full-time">Full-time</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Remote">Remote</option>
+                                    <option value="Contract">Contract</option>
+                                    <option value="Internship">Internship</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Company Name</label>
+                                <input type="text" class="form-control" name="company_name" placeholder="e.g., Tech Corp">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Location</label>
+                                <input type="text" class="form-control" name="location" placeholder="e.g., New York">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Required Skills *</label>
+                                <input type="text" class="form-control form-control-lg" name="required_skills" required
+                                       placeholder="e.g., Python, Django, Machine Learning, SQL">
+                                <small class="text-muted">Separate skills with commas</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Salary Range</label>
+                                <input type="text" class="form-control" name="salary_range" placeholder="e.g., $80,000 - $120,000">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Status</label>
+                                <select class="form-select" name="status">
+                                    <option value="active">Active</option>
+                                    <option value="draft">Draft</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Job Description *</label>
+                                <textarea class="form-control" name="job_description" rows="8" required
+                                          placeholder="Describe the role, responsibilities, qualifications..."></textarea>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg flex-grow-1 rounded-pill">
+                                <i class="bi bi-check-circle me-2"></i>Post Job
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.recruiter-form-bg {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
+    min-height: 100vh;
+    padding-top: 80px;
+}
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,123 @@
+<!-- app/templates/auth/pending_approval.html -->
+{% extends "layouts/base.html" %} {% block title %}Pending Approval{% endblock %} {% block content
+%}
+<div class="auth-container">
+  <div class="auth-card glass-card text-center p-5">
+    <div class="pending-icon mb-4">
+      <i class="bi bi-hourglass-split display-1 text-warning"></i>
+    </div>
+
+    <h2>Account Pending Approval</h2>
+    <p class="text-muted mb-4">
+      Your {{ role }} account is currently under review by our admin team. You will be able to
+      access your dashboard once approved.
+    </p>
+
+    <div class="status-card bg-light p-4 rounded-3 mb-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <span>Status:</span>
+        <span class="badge bg-warning text-dark">Pending Review</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <span>Email:</span>
+        <span class="fw-bold">{{ email }}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <span>Role:</span>
+        <span class="fw-bold">{{ role }}</span>
+      </div>
+    </div>
+
+    <div class="approval-timeline mb-4">
+      <div class="timeline-item completed">
+        <div class="timeline-icon">
+          <i class="bi bi-check-circle-fill text-success"></i>
+        </div>
+        <div class="timeline-content">
+          <h6>Registration Submitted</h6>
+          <p class="text-muted small">Your account has been created</p>
+        </div>
+      </div>
+      <div class="timeline-item active">
+        <div class="timeline-icon">
+          <div class="spinner-border spinner-border-sm text-warning"></div>
+        </div>
+        <div class="timeline-content">
+          <h6>Admin Review</h6>
+          <p class="text-muted small">Admin is reviewing your credentials</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon">
+          <i class="bi bi-circle text-muted"></i>
+        </div>
+        <div class="timeline-content">
+          <h6>Account Activated</h6>
+          <p class="text-muted small">You'll get access to the dashboard</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-muted small">
+      <i class="bi bi-info-circle me-1"></i>
+      This usually takes 24-48 hours. Contact support@airesume.com for urgent requests.
+    </p>
+
+    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary mt-3">
+      <i class="bi bi-arrow-left me-2"></i>Back to Login
+    </a>
+  </div>
+</div>
+
+<style>
+  .pending-icon {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  .approval-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: -31px;
+    top: 30px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: #e2e8f0;
+  }
+
+  .timeline-item.completed::before {
+    background: #10b981;
+  }
+
+  .timeline-item.active::before {
+    background: linear-gradient(to bottom, #10b981, #e2e8f0);
+  }
+
+  .timeline-icon {
+    position: absolute;
+    left: -40px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+  }
+</style>
+{% endblock %}

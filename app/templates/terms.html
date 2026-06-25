@@ -1,0 +1,293 @@
+<!-- app/templates/terms.html -->
+{% extends "layouts/base.html" %}
+{% block title %}Terms of Service - AI Resume Screening System{% endblock %}
+
+{% block content %}
+<div class="legal-page-bg">
+    <div class="page-container">
+        <div class="content-wrapper">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    
+                    <!-- Header -->
+                    <div class="legal-header text-center mb-5">
+                        <div class="legal-icon-circle bg-success bg-opacity-10 mx-auto mb-4">
+                            <i class="bi bi-file-earmark-text-fill text-success display-5"></i>
+                        </div>
+                        <h1 class="fw-extrabold mb-2">Terms of Service</h1>
+                        <p class="text-muted">Last updated: January 2025</p>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="admin-content-card p-5 legal-content">
+                        
+                        <div class="legal-intro mb-5">
+                            <p class="lead">Welcome to AI Resume Screening System. By accessing or using our platform, you agree to be bound by these Terms of Service. Please read them carefully before using the service.</p>
+                        </div>
+
+                        <!-- Section 1 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">01</span>
+                                Acceptance of Terms
+                            </h3>
+                            <p>By creating an account or using the AI Resume Screening System ("the Service"), you acknowledge that you have read, understood, and agree to be bound by these Terms of Service. If you do not agree, you may not use the Service.</p>
+                        </div>
+
+                        <!-- Section 2 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">02</span>
+                                Account Registration
+                            </h3>
+                            <ul class="legal-list">
+                                <li>You must provide accurate and complete registration information</li>
+                                <li>You are responsible for maintaining the confidentiality of your account credentials</li>
+                                <li>You must be at least 13 years of age to use the Service</li>
+                                <li>Recruiter accounts require administrator approval before activation</li>
+                                <li>Student accounts are activated immediately upon registration</li>
+                                <li>One account per individual; multiple accounts are prohibited</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 3 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">03</span>
+                                User Roles & Permissions
+                            </h3>
+                            <div class="row g-3 mt-3">
+                                <div class="col-md-4">
+                                    <div class="role-card p-3 rounded-3 bg-light text-center">
+                                        <i class="bi bi-shield-check text-primary display-6"></i>
+                                        <h6 class="fw-bold mt-2">Administrator</h6>
+                                        <small class="text-muted">Full system access, user management, and oversight</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="role-card p-3 rounded-3 bg-light text-center">
+                                        <i class="bi bi-briefcase text-warning display-6"></i>
+                                        <h6 class="fw-bold mt-2">Recruiter</h6>
+                                        <small class="text-muted">Post jobs, upload resumes, rank candidates</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="role-card p-3 rounded-3 bg-light text-center">
+                                        <i class="bi bi-mortarboard text-success display-6"></i>
+                                        <h6 class="fw-bold mt-2">Student</h6>
+                                        <small class="text-muted">Upload resume, browse jobs, apply to positions</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 4 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">04</span>
+                                Acceptable Use Policy
+                            </h3>
+                            <p>You agree not to:</p>
+                            <ul class="legal-list">
+                                <li>Upload false, misleading, or fraudulent information</li>
+                                <li>Upload resumes without the candidate's consent</li>
+                                <li>Use the Service for any illegal or unauthorized purpose</li>
+                                <li>Attempt to gain unauthorized access to other users' accounts</li>
+                                <li>Interfere with or disrupt the Service or its servers</li>
+                                <li>Upload malicious files, viruses, or harmful code</li>
+                                <li>Scrape, crawl, or data mine the platform without permission</li>
+                                <li>Impersonate another person or entity</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 5 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">05</span>
+                                Intellectual Property
+                            </h3>
+                            <ul class="legal-list">
+                                <li>The AI Resume Screening System, including its code, design, and algorithms, is protected by intellectual property laws</li>
+                                <li>Users retain ownership of content they upload (resumes, job descriptions)</li>
+                                <li>The platform's AI matching algorithm and scoring system are proprietary</li>
+                                <li>You may not reproduce, distribute, or create derivative works without permission</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 6 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">06</span>
+                                Limitation of Liability
+                            </h3>
+                            <p>The Service is provided "as is" without warranties of any kind. We are not liable for:</p>
+                            <ul class="legal-list">
+                                <li>Accuracy of AI-generated match scores and rankings</li>
+                                <li>Hiring decisions made based on platform recommendations</li>
+                                <li>Data loss or service interruptions</li>
+                                <li>Actions of other users on the platform</li>
+                                <li>Indirect, incidental, or consequential damages</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 7 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">07</span>
+                                Service Availability
+                            </h3>
+                            <ul class="legal-list">
+                                <li>We strive to maintain 99.9% uptime but do not guarantee uninterrupted service</li>
+                                <li>We reserve the right to modify, suspend, or discontinue the Service at any time</li>
+                                <li>Scheduled maintenance will be communicated in advance when possible</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 8 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">08</span>
+                                Account Termination
+                            </h3>
+                            <p>We reserve the right to suspend or terminate accounts for:</p>
+                            <ul class="legal-list">
+                                <li>Violation of these Terms of Service</li>
+                                <li>Fraudulent or abusive behavior</li>
+                                <li>Extended periods of inactivity</li>
+                                <li>Upon request by the account holder</li>
+                                <li>Administrative decision for platform integrity</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 9 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">09</span>
+                                Disclaimer
+                            </h3>
+                            <p>The AI Resume Screening System provides automated matching and ranking based on algorithms. Results should be used as a screening tool and not as the sole basis for hiring decisions. Human review is always recommended.</p>
+                        </div>
+
+                        <!-- Section 10 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">10</span>
+                                Governing Law
+                            </h3>
+                            <p>These Terms shall be governed by and construed in accordance with the laws of Pakistan. Any disputes arising from these Terms shall be subject to the exclusive jurisdiction of the courts in Karachi, Pakistan.</p>
+                        </div>
+
+                        <!-- Section 11 -->
+                        <div class="legal-section mb-4">
+                            <h3 class="fw-bold mb-3">
+                                <span class="section-number">11</span>
+                                Changes to Terms
+                            </h3>
+                            <p>We reserve the right to modify these Terms at any time. Users will be notified of material changes. Continued use of the Service after changes constitutes acceptance of the new Terms.</p>
+                        </div>
+
+                        <!-- Contact -->
+                        <div class="legal-contact p-4 rounded-4 mt-5" style="background: linear-gradient(135deg, #F0FDF4, #DCFCE7);">
+                            <h4 class="fw-bold mb-3"><i class="bi bi-question-circle-fill me-2 text-success"></i>Questions or Concerns?</h4>
+                            <p class="mb-2">If you have any questions about these Terms, please contact us:</p>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-1"><i class="bi bi-envelope me-2 text-success"></i> legal@airesume.com</li>
+                                <li class="mb-1"><i class="bi bi-telephone me-2 text-success"></i> +92 325 2255518</li>
+                                <li><i class="bi bi-geo-alt me-2 text-success"></i> Karachi, Pakistan</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.legal-page-bg {
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    min-height: 100vh;
+}
+
+.legal-icon-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.legal-content {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #334155;
+}
+
+.legal-section h3 {
+    color: #1E293B;
+    font-size: 1.3rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+.section-number {
+    display: inline-block;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 35px;
+    font-size: 0.85rem;
+    margin-right: 0.75rem;
+}
+
+.legal-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.legal-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.legal-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15px;
+    width: 8px;
+    height: 8px;
+    background: #10B981;
+    border-radius: 50%;
+}
+
+.legal-list li strong {
+    color: #1E293B;
+}
+
+.role-card {
+    border: 1px solid #E2E8F0;
+    transition: all 0.2s ease;
+}
+
+.role-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 768px) {
+    .legal-content {
+        padding: 1.5rem !important;
+    }
+    .legal-section h3 {
+        font-size: 1.1rem;
+    }
+}
+</style>
+{% endblock %}
